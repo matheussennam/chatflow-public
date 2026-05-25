@@ -1,0 +1,1575 @@
+{
+  "version": "chatflow_blueprint_v2",
+  "channel": "whatsapp",
+  "niche": "loja_de_roupas",
+  "conversion_goal": "venda",
+  "templates": [
+    {
+      "key": "saudacao_inicio",
+      "name": "Saudacao Inicial",
+      "channel": "whatsapp",
+      "match_mode": "contains",
+      "match_value": [
+        "oi",
+        "ola",
+        "olá",
+        "bom dia",
+        "boa tarde",
+        "boa noite",
+        "iniciar",
+        "comecar"
+      ],
+      "response_text": "Oi! Seja bem-vindo(a) a HSE7E 😊 Antes de te passar os detalhes, qual e o seu nome?",
+      "priority": 10,
+      "is_active": true
+    },
+    {
+      "key": "alias_catalogo",
+      "name": "Alias Catalogo",
+      "channel": "whatsapp",
+      "match_mode": "contains",
+      "match_value": [
+        "catalogo",
+        "catálogo",
+        "quero ver produtos",
+        "quero ver roupas",
+        "mostrar produtos",
+        "colecao",
+        "coleção"
+      ],
+      "response_text": "Perfeito! Posso abrir nosso catalogo por categoria agora 😍",
+      "priority": 20,
+      "is_active": true
+    },
+    {
+      "key": "horario_loja",
+      "name": "Horario Loja",
+      "channel": "whatsapp",
+      "match_mode": "contains",
+      "match_value": [
+        "horario",
+        "horário",
+        "funcionamento",
+        "abre",
+        "fecha",
+        "que horas",
+        "atendimento",
+        "loja aberta"
+      ],
+      "response_text": "Nosso horario e de segunda a sabado, das 9h as 19h 🕘",
+      "priority": 30,
+      "is_active": true
+    },
+    {
+      "key": "endereco_loja",
+      "name": "Endereco Loja",
+      "channel": "whatsapp",
+      "match_mode": "contains",
+      "match_value": [
+        "endereco",
+        "endereço",
+        "localizacao",
+        "localização",
+        "onde fica",
+        "como chegar",
+        "mapa",
+        "rua"
+      ],
+      "response_text": "Nosso endereco: Rua Exemplo, 123 - Centro, Salvador/BA 📍",
+      "priority": 31,
+      "is_active": true
+    },
+    {
+      "key": "retirada_pedido",
+      "name": "Retirada Pedido",
+      "channel": "whatsapp",
+      "match_mode": "contains",
+      "match_value": [
+        "retirar pedido",
+        "retirada",
+        "buscar pedido",
+        "retirar compra",
+        "pedido",
+        "coletar pedido",
+        "pegar pedido",
+        "retirada loja"
+      ],
+      "response_text": "Perfeito! Me passa o numero do pedido e o melhor horario para retirada 🙌",
+      "priority": 40,
+      "is_active": true
+    },
+    {
+      "key": "falar_atendente",
+      "name": "Falar com Atendente",
+      "channel": "whatsapp",
+      "match_mode": "contains",
+      "match_value": [
+        "atendente",
+        "humano",
+        "pessoa",
+        "vendedor",
+        "falar com alguem",
+        "suporte",
+        "ajuda humana",
+        "me atende"
+      ],
+      "response_text": "Claro! Vou te conectar com um atendente agora 😊",
+      "priority": 50,
+      "is_active": true
+    },
+    {
+      "key": "desculpa_horario",
+      "name": "Desculpa Horario",
+      "channel": "whatsapp",
+      "match_mode": "contains",
+      "match_value": [
+        "desculpa o horario",
+        "desculpa horario",
+        "foi mal pelo horario",
+        "perdao pelo horario",
+        "perdão pelo horário",
+        "desculpa incomodar",
+        "mal pelo horario",
+        "desculpe"
+      ],
+      "response_text": "Sem problemas quanto ao horario! Estou aqui para ajudar 😊",
+      "priority": 60,
+      "is_active": true
+    },
+    {
+      "key": "fallback_curto",
+      "name": "Fallback Curto",
+      "channel": "whatsapp",
+      "match_mode": "contains",
+      "match_value": [
+        "?",
+        "nao entendi",
+        "não entendi",
+        "ajuda",
+        "menu",
+        "opcoes",
+        "opções",
+        "socorro"
+      ],
+      "response_text": "Posso te ajudar com: visitar loja, retirar pedido, ver catalogo, horario ou atendente 😊",
+      "priority": 999,
+      "is_active": true
+    }
+  ],
+  "flows": [
+    {
+      "name": "Fluxo Principal HSE7E",
+      "description": "Menu principal com catalogo guiado por categoria e produto",
+      "trigger_keywords": [
+        "oi",
+        "ola",
+        "olá",
+        "comecar",
+        "iniciar",
+        "menu"
+      ],
+      "status": "active",
+      "steps": [
+        {
+          "type": "ask_question",
+          "config": {
+            "text": "Oi! Seja bem-vindo(a) a HSE7E 😊 Antes de te passar os detalhes, qual e o seu nome?",
+            "variable": "name"
+          },
+          "next_step": 1
+        },
+        {
+          "type": "send_list",
+          "config": {
+            "text": "Prazer, {{name}}! 😊 Como posso te ajudar agora?",
+            "button_text": "Escolher opcao",
+            "sections": [
+              {
+                "title": "Menu HSE7E",
+                "rows": [
+                  {
+                    "id": "visit_store",
+                    "title": "Visitar loja",
+                    "description": "Endereco e melhor horario"
+                  },
+                  {
+                    "id": "pickup_order",
+                    "title": "Retirar pedido",
+                    "description": "Informar numero do pedido"
+                  },
+                  {
+                    "id": "see_catalog",
+                    "title": "Ver catalogo",
+                    "description": "Categorias e produtos"
+                  },
+                  {
+                    "id": "store_hours",
+                    "title": "Horario da loja",
+                    "description": "Dias e horarios"
+                  },
+                  {
+                    "id": "human_now",
+                    "title": "Falar com atendente",
+                    "description": "Atendimento humano"
+                  }
+                ]
+              }
+            ]
+          },
+          "on_response": {
+            "visit_store": 2,
+            "pickup_order": 4,
+            "see_catalog": 6,
+            "store_hours": 11,
+            "human_now": 12
+          }
+        },
+        {
+          "type": "ask_question",
+          "config": {
+            "text": "Perfeito! Quando voce pensa em vir a loja? (ex: hoje 16h)",
+            "variable": "visit_day_time",
+            "validation": {
+              "regex": "\\b(\\d{1,2}/\\d{1,2}(?:/\\d{2,4})?|\\d{4}-\\d{2}-\\d{2}|hoje|amanha|amanhã|\\d{1,2}:?\\d{0,2}h?)\\b",
+              "error_message": "Me diz so uma data/horario, por favor 🙂"
+            }
+          },
+          "next_step": 3
+        },
+        {
+          "type": "send_buttons",
+          "config": {
+            "text": "Fechado! Te aguardamos 🤝\\nEndereco: Rua Exemplo, 123 - Centro, Salvador/BA 📍",
+            "buttons": [
+              {
+                "id": "back_menu",
+                "title": "Continuar"
+              },
+              {
+                "id": "human_now",
+                "title": "Falar com atendente"
+              },
+              {
+                "id": "finish",
+                "title": "Encerrar"
+              }
+            ]
+          },
+          "on_response": {
+            "back_menu": 1,
+            "human_now": 12,
+            "finish": 13
+          }
+        },
+        {
+          "type": "ask_question",
+          "config": {
+            "text": "Claro! Me passa o numero do pedido para retirada.",
+            "variable": "order_number",
+            "validation": {
+              "regex": "^[A-Za-z0-9\\-]{4,}$",
+              "error_message": "Me manda o numero do pedido (minimo 4 caracteres)."
+            }
+          },
+          "next_step": 5
+        },
+        {
+          "type": "send_buttons",
+          "config": {
+            "text": "Perfeito! Pedido {{order_number}} recebido ✅\\nPode retirar no endereco: Rua Exemplo, 123 - Centro, Salvador/BA 📍",
+            "buttons": [
+              {
+                "id": "back_menu",
+                "title": "Continuar"
+              },
+              {
+                "id": "human_now",
+                "title": "Falar com atendente"
+              },
+              {
+                "id": "finish",
+                "title": "Encerrar"
+              }
+            ]
+          },
+          "on_response": {
+            "back_menu": 1,
+            "human_now": 12,
+            "finish": 13
+          }
+        },
+        {
+          "type": "send_catalog",
+          "config": {
+            "view": "categories",
+            "interactive": true,
+            "text": "Perfeito! Escolha uma categoria do catalogo:",
+            "button_text": "Categorias",
+            "variable": "catalog_category",
+            "page_size": 8,
+            "show_only_active": true
+          },
+          "next_step": 7
+        },
+        {
+          "type": "send_catalog",
+          "config": {
+            "view": "products",
+            "interactive": true,
+            "text": "Agora escolha o produto que voce quer ver 👇",
+            "button_text": "Produtos",
+            "category_from": "catalog_category",
+            "variable": "catalog_product_id",
+            "page_size": 8,
+            "show_only_active": true
+          },
+          "next_step": 8
+        },
+        {
+          "type": "send_catalog",
+          "config": {
+            "view": "product_detail",
+            "product_from": "catalog_product_id",
+            "show_only_active": true
+          },
+          "next_step": 9
+        },
+        {
+          "type": "send_buttons",
+          "config": {
+            "text": "Quer ver mais alguma coisa do catalogo?",
+            "buttons": [
+              {
+                "id": "again_catalog",
+                "title": "Ver mais produtos"
+              },
+              {
+                "id": "human_now",
+                "title": "Falar com atendente"
+              },
+              {
+                "id": "finish",
+                "title": "Encerrar"
+              }
+            ]
+          },
+          "on_response": {
+            "again_catalog": 6,
+            "human_now": 12,
+            "finish": 13
+          }
+        },
+        {
+          "type": "send_message",
+          "config": {
+            "text": "Nao entendi 😅 Vamos voltar ao menu principal."
+          },
+          "next_step": 1
+        },
+        {
+          "type": "send_message",
+          "config": {
+            "text": "Nosso horario e segunda a sabado, das 9h as 19h 🕘"
+          },
+          "next_step": 1
+        },
+        {
+          "type": "handoff",
+          "config": {
+            "text": "Claro! Vou te conectar com um atendente agora 😊"
+          }
+        },
+        {
+          "type": "send_message",
+          "config": {
+            "text": "Perfeito! Quando quiser, e so me chamar por aqui 😊",
+            "terminal": true
+          }
+        }
+      ]
+    }
+  ],
+  "products": [
+    {
+      "name": "Dad Hat - AZUL CELESTE",
+      "description": "Bonés em tecido Premium, com uma modelagem única, super confortável que proporciona estilo e elegância. Composição Vic Max (100% algodão) Tamanho Unico",
+      "price": "99.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/dad_hat_azul_celeste_371_1_f32d9c73db4fdd37bc3721ee93df46aa.jpg",
+      "category": "Bonés",
+      "is_active": true,
+      "external_ref": "371",
+      "product_url": "https://www.hse7e.com.br/acessorios/bones/dad-hat-azul-celeste-371"
+    },
+    {
+      "name": "Dad Hat - AZUL MARINHO",
+      "description": "Aqui na Loja você encontra Camisetas Femininas e Masculinas e muito mais em moda pelos melhores preços. Compre online hoje mesmo!",
+      "price": "99.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/1713544566_prancheta_4.png",
+      "category": "Bonés",
+      "is_active": true,
+      "external_ref": "413",
+      "product_url": "https://www.hse7e.com.br/acessorios/bones"
+    },
+    {
+      "name": "Sandália Papete Siena Camurça - Castanho",
+      "description": "Ficha Técnica: Material Externo: Camurça Material Interno: Couro Solado: Borracha resistente à abrasão de altas temperaturas. Palmilha: Anatômica produzida ...",
+      "price": "189.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/sandalia_papete_siena_camurca_castanho_663_1_16f716709d1c57907225325158b6dc16.jpg",
+      "category": "Calçados",
+      "is_active": true,
+      "external_ref": "663",
+      "product_url": "https://www.hse7e.com.br/calcados/sandalia-papete-siena-camurca-castanho"
+    },
+    {
+      "name": "Sandália Papete Siena Camurça - Cinza",
+      "description": "Ficha Técnica: Material Externo: Camurça Material Interno: Couro Solado: Borracha resistente à abrasão de altas temperaturas. Palmilha: Anatômica produzida ...",
+      "price": "189.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/sandalia_papete_siena_camurca_cinza_657_1_fda44279043121203eb36e90f2c3e548.jpg",
+      "category": "Calçados",
+      "is_active": true,
+      "external_ref": "657",
+      "product_url": "https://www.hse7e.com.br/calcados/sandalia-papete-siena-camurca-cinza"
+    },
+    {
+      "name": "Sandália Papete Siena Camurça - OFF",
+      "description": "Ficha Técnica: Material Externo: Camurça Material Interno: Couro Solado: Borracha resistente à abrasão de altas temperaturas. Palmilha: Anatômica produzida ...",
+      "price": "189.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/sandalia_papete_siena_camurca_off_661_3_a1091cdaf5f827ae940c25fded1daf38.jpg",
+      "category": "Calçados",
+      "is_active": true,
+      "external_ref": "661",
+      "product_url": "https://www.hse7e.com.br/calcados/sandalia-papete-siena-camurca-off"
+    },
+    {
+      "name": "Sandália Papete Siena Camurça - Preto",
+      "description": "Ficha Técnica: Material Externo: Camurça Material Interno: Couro Solado: Borracha resistente à abrasão de altas temperaturas. Palmilha: Anatômica produzida ...",
+      "price": "189.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/sandalia_papete_siena_camurca_preto_659_2_0ce3c5bf10360d36a16dc8ffeab3095d.jpg",
+      "category": "Calçados",
+      "is_active": true,
+      "external_ref": "659",
+      "product_url": "https://www.hse7e.com.br/calcados/sandalia-papete-siena-camurca-preto"
+    },
+    {
+      "name": "Sandália Papete Siena Camurça - Verde Militar",
+      "description": "Calçados",
+      "price": "189.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/1713544566_prancheta_4.png",
+      "category": "Calçados",
+      "is_active": true,
+      "external_ref": "665",
+      "product_url": "https://www.hse7e.com.br/calcados"
+    },
+    {
+      "name": "Sandália Papete Siena Camurça - Whisky",
+      "description": "Ficha Técnica: Material Externo: Camurça Material Interno: Couro Solado: Borracha resistente à abrasão de altas temperaturas. Palmilha: Anatômica produzida ...",
+      "price": "189.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/sandalia_papete_siena_camurca_whisky_655_1_03ccf937748320ebf45459c8ffd1e8ff.jpg",
+      "category": "Calçados",
+      "is_active": true,
+      "external_ref": "655",
+      "product_url": "https://www.hse7e.com.br/calcados/sandalia-papete-siena-camurca-whisky"
+    },
+    {
+      "name": "Calça Gabardine Azul Claro",
+      "description": null,
+      "price": "229.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/calca_gabardine_azul_claro_735_1_a66f185be59476a26d8831b86d117325.jpg",
+      "category": "Calças",
+      "is_active": true,
+      "external_ref": "735",
+      "product_url": "https://www.hse7e.com.br/calcas/calca-gabardine-azul-claro"
+    },
+    {
+      "name": "Calça Gabardine Azul Turquesa",
+      "description": "Calças",
+      "price": "229.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/1713544566_prancheta_4.png",
+      "category": "Calças",
+      "is_active": true,
+      "external_ref": "737",
+      "product_url": "https://www.hse7e.com.br/calcas"
+    },
+    {
+      "name": "Calça Gabardine Cinza",
+      "description": null,
+      "price": "229.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/calca_gabardine_cinza_729_1_862dd0c1541d50e600c8ae85a840bd90.jpg",
+      "category": "Calças",
+      "is_active": true,
+      "external_ref": "729",
+      "product_url": "https://www.hse7e.com.br/calcas/calca-gabardine-cinza"
+    },
+    {
+      "name": "Calça Gabardine Grafite",
+      "description": null,
+      "price": "229.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/calca_gabardine_grafite_733_1_2956551057abf5edaf2fdb96a11c9e5e.jpg",
+      "category": "Calças",
+      "is_active": true,
+      "external_ref": "733",
+      "product_url": "https://www.hse7e.com.br/calcas/calca-gabardine-grafite"
+    },
+    {
+      "name": "Calça Gabardine Preta",
+      "description": null,
+      "price": "229.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/calca_gabardine_preta_731_1_0fc32f0e4b4b4cfe674c4d5b239bdbbf.jpg",
+      "category": "Calças",
+      "is_active": true,
+      "external_ref": "731",
+      "product_url": "https://www.hse7e.com.br/calcas/calca-gabardine-preta"
+    },
+    {
+      "name": "Calça Linho Ravena",
+      "description": null,
+      "price": "229.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/calca_linho_ravena_673_1_64f10973cbe0a174134401f2fc949d9a.jpg",
+      "category": "Calças",
+      "is_active": true,
+      "external_ref": "673",
+      "product_url": "https://www.hse7e.com.br/calcas/calca-linho-ravena"
+    },
+    {
+      "name": "Camisa 7 Brisas Viscolinho - BEGE",
+      "description": null,
+      "price": "129.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/camisa_7_brisas_viscolinho_bege_521_1_05dd1ac34145d1aca74e3d2f38744df4.jpg",
+      "category": "Camisa de Botão",
+      "is_active": true,
+      "external_ref": "521",
+      "product_url": "https://www.hse7e.com.br/camisas/camisa-de-botao/camisa-7-brisas-viscolinho-bege"
+    },
+    {
+      "name": "Camisa 7 Brisas Viscolinho - LARANJA",
+      "description": null,
+      "price": "129.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/camisa_7_brisas_viscolinho_laranja_519_1_c0b3e320acee3bcbd012f1dc0a17dd87.jpg",
+      "category": "Camisa de Botão",
+      "is_active": true,
+      "external_ref": "519",
+      "product_url": "https://www.hse7e.com.br/camisas/camisa-de-botao/camisa-7-brisas-viscolinho-laranja"
+    },
+    {
+      "name": "Camisa 7 Brisas Viscolinho - VERDE",
+      "description": null,
+      "price": "129.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/camisa_7_brisas_viscolinho_verde_515_1_b82cfebc3e09f107ae598baa66c95036.jpg",
+      "category": "Camisa de Botão",
+      "is_active": true,
+      "external_ref": "515",
+      "product_url": "https://www.hse7e.com.br/camisas/camisa-de-botao/camisa-7-brisas-viscolinho-verde"
+    },
+    {
+      "name": "Camisa Brisa Viscolinho - AZUL MARINHO",
+      "description": "O Viscolinho da nossa Camisa Brisa é um tecido com a fantástica combinação de duas fibras incrivelmente frescas, o linho e a viscose, que o caracterizam com...",
+      "price": "129.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/camisa_brisa_viscolinho_azul_marinho_441_1_badd719ee62e93e0419b6cccfac359b5.jpg",
+      "category": "Camisa de Botão",
+      "is_active": true,
+      "external_ref": "441",
+      "product_url": "https://www.hse7e.com.br/camisas/camisa-de-botao/camisa-brisa-viscolinho-azul-marinho-441"
+    },
+    {
+      "name": "Camisa Brisa Viscolinho - AZUL PETRÓLEO",
+      "description": "O Viscolinho da nossa Camisa Brisa é um tecido com a fantástica combinação de duas fibras incrivelmente frescas, o linho e a viscose, que o caracterizam com...",
+      "price": "129.90",
+      "image_url": null,
+      "category": "Camisa de Botão",
+      "is_active": true,
+      "external_ref": "443",
+      "product_url": "https://www.hse7e.com.br/camisas/camisa-de-botao/camisa-brisa-viscolinho-azul-petroleo"
+    },
+    {
+      "name": "Camisa Brisa Viscolinho - BEGE",
+      "description": "O Viscolinho da nossa Camisa Brisa é um tecido com a fantástica combinação de duas fibras incrivelmente frescas, o linho e a viscose, que o caracterizam com...",
+      "price": "129.90",
+      "image_url": null,
+      "category": "Camisa de Botão",
+      "is_active": true,
+      "external_ref": "467",
+      "product_url": "https://www.hse7e.com.br/camisas/camisa-de-botao/camisa-brisa-viscolinho-bege-467"
+    },
+    {
+      "name": "Camisa Brisa Viscolinho - CAQUI",
+      "description": "O Viscolinho da nossa Camisa Brisa é um tecido com a fantástica combinação de duas fibras incrivelmente frescas, o linho e a viscose, que o caracterizam com...",
+      "price": "129.90",
+      "image_url": null,
+      "category": "Camisa de Botão",
+      "is_active": true,
+      "external_ref": "469",
+      "product_url": "https://www.hse7e.com.br/camisas/camisa-de-botao/camisa-brisa-viscolinho-caqui-469"
+    },
+    {
+      "name": "Camisa Brisa Viscolinho - OFF",
+      "description": "O Viscolinho da nossa Camisa Brisa é um tecido com a fantástica combinação de duas fibras incrivelmente frescas, o linho e a viscose, que o caracterizam com...",
+      "price": "129.90",
+      "image_url": null,
+      "category": "Camisa de Botão",
+      "is_active": true,
+      "external_ref": "473",
+      "product_url": "https://www.hse7e.com.br/camisas/camisa-de-botao/camisa-brisa-viscolinho-off-473"
+    },
+    {
+      "name": "Camisa Brisa Viscolinho - SALMÃO",
+      "description": null,
+      "price": "129.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/camisa_brisa_viscolinho_salmao_475_1_eed5a5f4d65965409c93b6f8c85fc0da.jpg",
+      "category": "Camisa de Botão",
+      "is_active": true,
+      "external_ref": "475",
+      "product_url": "https://www.hse7e.com.br/camisas/camisa-de-botao/camisa-brisa-viscolinho-salmao"
+    },
+    {
+      "name": "Camisa Naturale",
+      "description": "Camisa de Botão",
+      "price": "189.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/1713544566_prancheta_4.png",
+      "category": "Camisa de Botão",
+      "is_active": true,
+      "external_ref": "671",
+      "product_url": "https://www.hse7e.com.br/camisas/camisa-viscolinho"
+    },
+    {
+      "name": "Camisa Viscose - PRETO",
+      "description": "A nossa Camisa de Viscose é um tecido com a fantástica, a viscose com o caimento leve, toque mais macio, com alto grau de transpiração, deixando o corpo fres...",
+      "price": "109.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/camisa_viscose_preto_481_2_e1b76297b74aac10e068921f76dc71f0.png",
+      "category": "Camisa de Botão",
+      "is_active": true,
+      "external_ref": "481",
+      "product_url": "https://www.hse7e.com.br/camisas/camisa-de-botao/camisa-viscose-preto-481"
+    },
+    {
+      "name": "Camisa Polo Vellum Azul",
+      "description": null,
+      "price": "149.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/camisa_polo_vellum_azul_749_1_cb1b3ac359e40400585128d0ca5b6e72.jpg",
+      "category": "Camisa Polo",
+      "is_active": true,
+      "external_ref": "749",
+      "product_url": "https://www.hse7e.com.br/camisas/camisa-polo/camisa-polo-vellum-azul"
+    },
+    {
+      "name": "Camisa Polo Vellum Azul Marinho",
+      "description": "Camisa Polo",
+      "price": "149.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/1713544566_prancheta_4.png",
+      "category": "Camisa Polo",
+      "is_active": true,
+      "external_ref": "751",
+      "product_url": "https://www.hse7e.com.br/camisas/camisa-polo"
+    },
+    {
+      "name": "Camisa Polo Verona - Azul Marinho",
+      "description": null,
+      "price": "159.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/camisa_polo_verona_azul_marinho_743_1_856448b63446fef213a33e9cd8892a4a.jpg",
+      "category": "Camisa Polo",
+      "is_active": true,
+      "external_ref": "743",
+      "product_url": "https://www.hse7e.com.br/camisas/camisa-polo/camisa-polo-verona-azul-marinho-743"
+    },
+    {
+      "name": "Camisa Polo Verona - Preta",
+      "description": null,
+      "price": "159.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/camisa_polo_verona_preta_745_1_8143c9c56778a5dfe7c72d3b6c8f17b2.jpg",
+      "category": "Camisa Polo",
+      "is_active": true,
+      "external_ref": "745",
+      "product_url": "https://www.hse7e.com.br/camisas/camisa-polo/camisa-polo-verona-preta"
+    },
+    {
+      "name": "Polo Slim Fit - AZUL MARINHO",
+      "description": "Elegância e sofisticação! Com toque macio e durabilidade prolongada, a Polo H7 Slim Fit em Piquet com Elastano te dá mais opções para quando você quiser apos...",
+      "price": "124.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/polo_slim_fit_azul_marinho_525_1_8a7de5105d18420dfec4f5bd65679335.jpg",
+      "category": "Camisa Polo",
+      "is_active": true,
+      "external_ref": "525",
+      "product_url": "https://www.hse7e.com.br/camisas/camisa-polo/polo-slim-fit-azul-marinho-525"
+    },
+    {
+      "name": "Polo Slim Fit - PRETO",
+      "description": "Elegância e sofisticação! Com toque macio e durabilidade prolongada, a Polo H7 Slim Fit em Piquet com Elastano te dá mais opções para quando você quiser apos...",
+      "price": "124.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/polo_slim_fit_preto_531_1_f4597e5e1f272be9c2b1f948e8cdcd46.jpg",
+      "category": "Camisa Polo",
+      "is_active": true,
+      "external_ref": "531",
+      "product_url": "https://www.hse7e.com.br/camisas/camisa-polo/polo-slim-fit-preto-531"
+    },
+    {
+      "name": "Camisa Polo Vellum Preta",
+      "description": null,
+      "price": "149.90",
+      "image_url": null,
+      "category": "Camisetas",
+      "is_active": true,
+      "external_ref": "755",
+      "product_url": "https://www.hse7e.com.br/camisas/camisa-polo/camisa-polo-vellum-preta"
+    },
+    {
+      "name": "Camisa Polo Vellum Verde",
+      "description": null,
+      "price": "149.90",
+      "image_url": null,
+      "category": "Camisetas",
+      "is_active": true,
+      "external_ref": "753",
+      "product_url": "https://www.hse7e.com.br/camisas/camisa-polo/camisa-polo-vellum-verde"
+    },
+    {
+      "name": "Camisa Polo Verona - Azul Marinho",
+      "description": null,
+      "price": "159.90",
+      "image_url": null,
+      "category": "Camisetas",
+      "is_active": true,
+      "external_ref": "741",
+      "product_url": "https://www.hse7e.com.br/camisas/camisa-polo/camisa-polo-verona-azul-marinho"
+    },
+    {
+      "name": "Camiseta Básica Egipce Confort",
+      "description": null,
+      "price": "119.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/camiseta_basica_egipce_confort_667_1_7567e82a6483b7d87c773c93572a8289.jpg",
+      "category": "Camisetas",
+      "is_active": true,
+      "external_ref": "667",
+      "product_url": "https://www.hse7e.com.br/camisetas/camisetas-basica/camiseta-basica-egipce-confort"
+    },
+    {
+      "name": "Camiseta Texture",
+      "description": null,
+      "price": "99.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/camiseta_texture_669_1_980e3ff9c7a97eb3eefb1501f4909161.jpg",
+      "category": "Camisetas",
+      "is_active": true,
+      "external_ref": "669",
+      "product_url": "https://www.hse7e.com.br/camisetas/camiseta-texture"
+    },
+    {
+      "name": "Camiseta Texture - Areia",
+      "description": null,
+      "price": "99.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/camiseta_texture_areia_759_1_5a72da0524eb9b0063b3c5207e2a6f3f.jpg",
+      "category": "Camisetas",
+      "is_active": true,
+      "external_ref": "759",
+      "product_url": "https://www.hse7e.com.br/camisetas/camiseta-texture-areia"
+    },
+    {
+      "name": "Camiseta Texture - Azul",
+      "description": "Camisetas",
+      "price": "99.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/1713544566_prancheta_4.png",
+      "category": "Camisetas",
+      "is_active": true,
+      "external_ref": "763",
+      "product_url": "https://www.hse7e.com.br/camisetas"
+    },
+    {
+      "name": "Camiseta Texture - Marrom",
+      "description": null,
+      "price": "99.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/camiseta_texture_marrom_757_1_890c66dcb0da21e20d5b094e6ebbf807.jpg",
+      "category": "Camisetas",
+      "is_active": true,
+      "external_ref": "757",
+      "product_url": "https://www.hse7e.com.br/camisetas/camiseta-texture-marrom"
+    },
+    {
+      "name": "Camiseta Texture - Off",
+      "description": null,
+      "price": "99.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/camiseta_texture_off_761_1_7d7d04d1beede6a037156a4ea5940a55.jpg",
+      "category": "Camisetas",
+      "is_active": true,
+      "external_ref": "761",
+      "product_url": "https://www.hse7e.com.br/camisetas/camiseta-texture-off"
+    },
+    {
+      "name": "Camiseta - All Good - BEGE",
+      "description": null,
+      "price": "79.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/camiseta_all_good_bege_539_1_a49952f1bfdc3e6bc2ca525964f37263.jpg",
+      "category": "Camisetas Básica",
+      "is_active": true,
+      "external_ref": "539",
+      "product_url": "https://www.hse7e.com.br/camisetas/camisetas-basica/camiseta-all-good-bege"
+    },
+    {
+      "name": "Camiseta - All Good - VERDE",
+      "description": null,
+      "price": "79.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/camiseta_all_good_verde_537_1_3c99e7d1aceb7704d52f96257a58a373.jpg",
+      "category": "Camisetas Básica",
+      "is_active": true,
+      "external_ref": "537",
+      "product_url": "https://www.hse7e.com.br/camisetas/camisetas-basica/camiseta-all-good-verde"
+    },
+    {
+      "name": "Camiseta Básica - Verde Limão",
+      "description": "Camisetas Básica",
+      "price": "84.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/1713544566_prancheta_4.png",
+      "category": "Camisetas Básica",
+      "is_active": true,
+      "external_ref": "555",
+      "product_url": "https://www.hse7e.com.br/camisetas/camiseta-escudo-7"
+    },
+    {
+      "name": "Camiseta Básica Bordado - Amarela",
+      "description": "Camiseta básica escudo H7 bordado",
+      "price": "84.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/camiseta_basica_amarela_553_1_2a3ec2cbefd92b81132d3008e568e38b.png",
+      "category": "Camisetas Básica",
+      "is_active": true,
+      "external_ref": "553",
+      "product_url": "https://www.hse7e.com.br/camisetas/camisetas-basica/camiseta-basica-bordado-amarela"
+    },
+    {
+      "name": "Camiseta Confort - AZUL",
+      "description": "A Camiseta Confort da Hse7e é perfeita para quem busca estilo e conforto no dia a dia. Com modelagem moderna e tecido de alta qualidade, ela se destaca pelo ...",
+      "price": "94.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/camiseta_confort_azul_541_1_01c58cf54dee586a9eaf569c0eb00110.jpg",
+      "category": "Camisetas Confort",
+      "is_active": true,
+      "external_ref": "541",
+      "product_url": "https://www.hse7e.com.br/camisetas/camisetas-confort/camiseta-confort-azul-541"
+    },
+    {
+      "name": "Camiseta Confort - BRANCO",
+      "description": "A Camiseta Confort da Hse7e é perfeita para quem busca estilo e conforto no dia a dia. Com modelagem moderna e tecido de alta qualidade, ela se destaca pelo ...",
+      "price": "94.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/camiseta_confort_branco_543_1_0518b4a461cc1aa2f38cae7bfb91671b.jpg",
+      "category": "Camisetas Confort",
+      "is_active": true,
+      "external_ref": "543",
+      "product_url": "https://www.hse7e.com.br/camisetas/camisetas-confort/camiseta-confort-branco"
+    },
+    {
+      "name": "Camiseta Confort - CHOCOLATE",
+      "description": "A Camiseta Confort da Hse7e é perfeita para quem busca estilo e conforto no dia a dia. Com modelagem moderna e tecido de alta qualidade, ela se destaca pelo ...",
+      "price": "94.90",
+      "image_url": null,
+      "category": "Camisetas Confort",
+      "is_active": true,
+      "external_ref": "551",
+      "product_url": "https://www.hse7e.com.br/camisetas/camisetas-confort/camiseta-confort-chocolate"
+    },
+    {
+      "name": "Camiseta Confort - CINZA",
+      "description": "A Camiseta Confort da Hse7e é perfeita para quem busca estilo e conforto no dia a dia. Com modelagem moderna e tecido de alta qualidade, ela se destaca pelo ...",
+      "price": "94.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/camiseta_confort_cinza_545_1_1b9900aefccc676c99275fe10ade9645.jpg",
+      "category": "Camisetas Confort",
+      "is_active": true,
+      "external_ref": "545",
+      "product_url": "https://www.hse7e.com.br/camisetas/camisetas-confort/camiseta-confort-cinza"
+    },
+    {
+      "name": "Camiseta Confort - OFF",
+      "description": "A Camiseta Confort da Hse7e é perfeita para quem busca estilo e conforto no dia a dia. Com modelagem moderna e tecido de alta qualidade, ela se destaca pelo ...",
+      "price": "94.90",
+      "image_url": null,
+      "category": "Camisetas Confort",
+      "is_active": true,
+      "external_ref": "535",
+      "product_url": "https://www.hse7e.com.br/camisetas/camisetas-confort/camiseta-confort-off"
+    },
+    {
+      "name": "Camiseta Confort - PRETO",
+      "description": "Camisetas Confort",
+      "price": "94.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/1713544566_prancheta_4.png",
+      "category": "Camisetas Confort",
+      "is_active": true,
+      "external_ref": "547",
+      "product_url": "https://www.hse7e.com.br/camisetas/camiseta-logo-h7"
+    },
+    {
+      "name": "Camiseta Confort - VERMELHO",
+      "description": "A Camiseta Confort da Hse7e é perfeita para quem busca estilo e conforto no dia a dia. Com modelagem moderna e tecido de alta qualidade, ela se destaca pelo ...",
+      "price": "94.90",
+      "image_url": null,
+      "category": "Camisetas Confort",
+      "is_active": true,
+      "external_ref": "549",
+      "product_url": "https://www.hse7e.com.br/camisetas/camisetas-confort/camiseta-confort-vermelho"
+    },
+    {
+      "name": "Camiseta Escudo 7 - CHUMBO",
+      "description": "Camiseta USED Degradê estampa em alto relevo plastisol",
+      "price": "89.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/camiseta_escudo_7_chumbo_563_1_df8b62c9da13aa71727b05846db18b32.jpg",
+      "category": "Camisetas Estonadas",
+      "is_active": true,
+      "external_ref": "563",
+      "product_url": "https://www.hse7e.com.br/camisetas/camisetas-estonadas/camiseta-escudo-7-chumbo-563"
+    },
+    {
+      "name": "Camiseta Escudo 7 - MOSTARDA",
+      "description": "Camiseta USED Degradê estampa em alto relevo plastisol",
+      "price": "89.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/camiseta_escudo_7_mostarda_557_1_4b3dab407f8b7eb72c01dff4821113dc.jpg",
+      "category": "Camisetas Estonadas",
+      "is_active": true,
+      "external_ref": "557",
+      "product_url": "https://www.hse7e.com.br/camisetas/camisetas-estonadas/camiseta-escudo-7-mostarda-557"
+    },
+    {
+      "name": "Camiseta Escudo 7 - ROSA",
+      "description": "Camiseta USED Degradê estampa em alto relevo plastisol",
+      "price": "89.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/camiseta_escudo_7_rosa_561_1_534aa79fd68d82577c308ed86b78a28b.jpg",
+      "category": "Camisetas Estonadas",
+      "is_active": true,
+      "external_ref": "561",
+      "product_url": "https://www.hse7e.com.br/camisetas/camisetas-estonadas/camiseta-escudo-7-rosa-561"
+    },
+    {
+      "name": "Camiseta Escudo 7 - VERDE MILITAR",
+      "description": "Camisetas Estonadas",
+      "price": "89.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/1713544566_prancheta_4.png",
+      "category": "Camisetas Estonadas",
+      "is_active": true,
+      "external_ref": "569",
+      "product_url": "https://www.hse7e.com.br/camisetas/camiseta-all-good"
+    },
+    {
+      "name": "Regata Folhas - Verde",
+      "description": "Regata",
+      "price": "89.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/1713544566_prancheta_4.png",
+      "category": "Regata",
+      "is_active": true,
+      "external_ref": "461",
+      "product_url": "https://www.hse7e.com.br/regatas/regata"
+    },
+    {
+      "name": "Regata Fly - AZUL",
+      "description": "O básico reinventado. Essa é a melhor definição para a Regata Fly. Regata em malha diferenciada, caimento impecável, macia e super confortável. Com uma propo...",
+      "price": "94.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/regata_fly_azul_417_1_3384c9b4e7df3c168108f3240fa4c7d4.jpg",
+      "category": "Regata Fly",
+      "is_active": true,
+      "external_ref": "417",
+      "product_url": "https://www.hse7e.com.br/regatas/regata-fly/regata-fly-azul-417"
+    },
+    {
+      "name": "Regata Fly - OFF",
+      "description": "Regata Fly",
+      "price": "94.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/1713544566_prancheta_4.png",
+      "category": "Regata Fly",
+      "is_active": true,
+      "external_ref": "421",
+      "product_url": "https://www.hse7e.com.br/regatas/regata-fly"
+    },
+    {
+      "name": "Machão - 7 ORIGINAL - PRETO",
+      "description": "Nossa Machão Corte a Fio Estonada passa por um processo de lavagem que garante o não encolhimento da peça e tem uma ótima durabilidade. Com a modelagem mais ...",
+      "price": "85.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/machao_7_original_preto_379_1_0126e46d134d0134d250c13ce0670ad2.jpg",
+      "category": "Regata Machão",
+      "is_active": true,
+      "external_ref": "379",
+      "product_url": "https://www.hse7e.com.br/regatas/regata-machao/machao-7-original-preto"
+    },
+    {
+      "name": "Machão - ACERTA O MEU AÍ - TERRA",
+      "description": "Nossa Machão Corte a Fio Estonada passa por um processo de lavagem que garante o não encolhimento da peça e tem uma ótima durabilidade. Com a modelagem mais ...",
+      "price": "85.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/machao_acerta_o_meu_ai_terra_387_1_aac87a50a6d1267099eabb6c11b9c00a.png",
+      "category": "Regata Machão",
+      "is_active": true,
+      "external_ref": "387",
+      "product_url": "https://www.hse7e.com.br/regatas/regata-machao/machao-acerta-o-meu-ai-terra"
+    },
+    {
+      "name": "Machão - Amigo Nunca Fiz Bebendo Leite - Marmorizada",
+      "description": "Machão marmorizada",
+      "price": "94.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/machao_amigo_nunca_fiz_bebendo_leite_marmorizada_713_1_59d71b564211437c94a0bf32e35cd4d1.jpg",
+      "category": "Regata Machão",
+      "is_active": true,
+      "external_ref": "713",
+      "product_url": "https://www.hse7e.com.br/regatas-machao/machao-amigo-nunca-fiz-bebendo-leite-marmorizada"
+    },
+    {
+      "name": "Machão - BORA - CHUMBO",
+      "description": "Nossa Machão Corte a Fio Estonada passa por um processo de lavagem que garante o não encolhimento da peça e tem uma ótima durabilidade. Com a modelagem mais ...",
+      "price": "85.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/machao_bora_chumbo_395_1_6717cc1b509cd302f220b0a9fb762b0a.jpg",
+      "category": "Regata Machão",
+      "is_active": true,
+      "external_ref": "395",
+      "product_url": "https://www.hse7e.com.br/regatas/regata-machao/machao-bora-chumbo"
+    },
+    {
+      "name": "Machão - CAIPIRINHA - VERDE",
+      "description": "Nossa Machão Corte a Fio Estonada passa por um processo de lavagem que garante o não encolhimento da peça e tem uma ótima durabilidade. Com a modelagem mais ...",
+      "price": "85.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/machao_caipirinha_verde_391_1_f88ded1f5d6f6c1f0bb4c7a2dc2adb5e.jpg",
+      "category": "Regata Machão",
+      "is_active": true,
+      "external_ref": "391",
+      "product_url": "https://www.hse7e.com.br/regatas/regata-machao/machao-caipirinha-verde-391"
+    },
+    {
+      "name": "Machão - COORDENADAS - BRANCA",
+      "description": "Nossa Machão Corte a Fio Estonada passa por um processo de lavagem que garante o não encolhimento da peça e tem uma ótima durabilidade. Com a modelagem mais ...",
+      "price": "85.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/machao_coordenadas_branca_393_1_e0a64f606b328f863ac7f84d3e83191a.jpg",
+      "category": "Regata Machão",
+      "is_active": true,
+      "external_ref": "393",
+      "product_url": "https://www.hse7e.com.br/regatas/regata-machao/machao-coordenadas-branca-393"
+    },
+    {
+      "name": "Machão - HSE7E ORIGINAL",
+      "description": "Nossa Machão Corte a Fio Estonada passa por um processo de lavagem que garante o não encolhimento da peça e tem uma ótima durabilidade. Com a modelagem mais ...",
+      "price": "85.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/machao_hse7e_original_397_1_4bbdabbb1c90ef86b22a1d13a2d5b07b.jpg",
+      "category": "Regata Machão",
+      "is_active": true,
+      "external_ref": "397",
+      "product_url": "https://www.hse7e.com.br/regatas/regata-machao/machao-hse7e-original-397"
+    },
+    {
+      "name": "Machão - HSE7E ORIGINAL - OFF",
+      "description": "Nossa Machão Corte a Fio Estonada passa por um processo de lavagem que garante o não encolhimento da peça e tem uma ótima durabilidade. Com a modelagem mais ...",
+      "price": "85.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/machao_hse7e_original_off_399_1_77331307a2763dd41dc93caf2f92d69a.jpg",
+      "category": "Regata Machão",
+      "is_active": true,
+      "external_ref": "399",
+      "product_url": "https://www.hse7e.com.br/regatas/regata-machao/machao-hse7e-original-off-399"
+    },
+    {
+      "name": "Machão - SE DER EU VOU",
+      "description": "Nossa Machão Corte a Fio Estonada passa por um processo de lavagem que garante o não encolhimento da peça e tem uma ótima durabilidade. Com a modelagem mais ...",
+      "price": "85.90",
+      "image_url": null,
+      "category": "Regata Machão",
+      "is_active": true,
+      "external_ref": "401",
+      "product_url": "https://www.hse7e.com.br/regatas/regata-machao/machao-se-der-eu-vou-401"
+    },
+    {
+      "name": "Machão - SE DER EU VOU - AZUL",
+      "description": "Nossa Machão Corte a Fio Estonada passa por um processo de lavagem que garante o não encolhimento da peça e tem uma ótima durabilidade. Com a modelagem mais ...",
+      "price": "85.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/machao_se_der_eu_vou_azul_403_1_234f1418252218a3ecb5efcde728fb31.jpg",
+      "category": "Regata Machão",
+      "is_active": true,
+      "external_ref": "403",
+      "product_url": "https://www.hse7e.com.br/regatas/regata-machao/machao-se-der-eu-vou-azul-403"
+    },
+    {
+      "name": "Machão - SHARK - AMARELO",
+      "description": "Nossa Machão Corte a Fio Estonada passa por um processo de lavagem que garante o não encolhimento da peça e tem uma ótima durabilidade. Com a modelagem mais ...",
+      "price": "85.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/machao_shark_amarelo_411_1_972b054133ba0ebedbcfbd996084bc3c.jpg",
+      "category": "Regata Machão",
+      "is_active": true,
+      "external_ref": "411",
+      "product_url": "https://www.hse7e.com.br/regatas/regata-machao/machao-shark-amarelo-411"
+    },
+    {
+      "name": "Machão - SHARK - BRANCO",
+      "description": "Nossa Machão Corte a Fio Estonada passa por um processo de lavagem que garante o não encolhimento da peça e tem uma ótima durabilidade. Com a modelagem mais ...",
+      "price": "85.90",
+      "image_url": null,
+      "category": "Regata Machão",
+      "is_active": true,
+      "external_ref": "409",
+      "product_url": "https://www.hse7e.com.br/regatas/regata-machao/machao-shark-branco-409"
+    },
+    {
+      "name": "Machão - VOU VER E TE AVISO - LARANJA",
+      "description": "Nossa Machão Corte a Fio Estonada passa por um processo de lavagem que garante o não encolhimento da peça e tem uma ótima durabilidade. Com a modelagem mais ...",
+      "price": "85.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/machao_vou_ver_e_te_aviso_laranja_407_1_51bad16f374f2d243fcc374ff3ebf450.jpg",
+      "category": "Regata Machão",
+      "is_active": true,
+      "external_ref": "407",
+      "product_url": "https://www.hse7e.com.br/regatas/regata-machao/machao-vou-ver-e-te-aviso-laranja-407"
+    },
+    {
+      "name": "Machão 1990's - Branco",
+      "description": "Regata Machão",
+      "price": "94.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/1713544566_prancheta_4.png",
+      "category": "Regata Machão",
+      "is_active": true,
+      "external_ref": "715",
+      "product_url": "https://www.hse7e.com.br/regatas-machao"
+    },
+    {
+      "name": "Machão Baixo em Paciência - Verde Limão",
+      "description": null,
+      "price": "94.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/machao_baixo_em_paciencia_verde_limao_701_1_bb23e26d7b1ec148f6bc9cf552f19c83.jpg",
+      "category": "Regata Machão",
+      "is_active": true,
+      "external_ref": "701",
+      "product_url": "https://www.hse7e.com.br/regatas-machao/machao-baixo-em-paciencia-verde-limao"
+    },
+    {
+      "name": "Machão Flashback 90s - Off",
+      "description": null,
+      "price": "94.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/machao_flashback_90s_off_703_1_b920472c9de9e7011aad7c57af8a503a.jpg",
+      "category": "Regata Machão",
+      "is_active": true,
+      "external_ref": "703",
+      "product_url": "https://www.hse7e.com.br/regatas-machao/machao-flashback-90s-off"
+    },
+    {
+      "name": "Machão Laranjada - Laranja",
+      "description": null,
+      "price": "94.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/machao_laranjada_laranja_699_1_0291026cb331914d7a54e7044fb97632.jpg",
+      "category": "Regata Machão",
+      "is_active": true,
+      "external_ref": "699",
+      "product_url": "https://www.hse7e.com.br/regatas-machao/machao-laranjada-laranja"
+    },
+    {
+      "name": "Machão o Mar - Branco",
+      "description": null,
+      "price": "94.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/machao_o_mar_branco_705_1_0dc57abb7e42c9769e41e22192fbe440.jpg",
+      "category": "Regata Machão",
+      "is_active": true,
+      "external_ref": "705",
+      "product_url": "https://www.hse7e.com.br/regatas-machao/machao-o-mar-branco"
+    },
+    {
+      "name": "Machão Tributo ao Futebol - Azul",
+      "description": null,
+      "price": "94.90",
+      "image_url": null,
+      "category": "Regata Machão",
+      "is_active": true,
+      "external_ref": "707",
+      "product_url": "https://www.hse7e.com.br/regatas-machao/machao-tributo-ao-futebol-azul"
+    },
+    {
+      "name": "Machão Tributo ao Futebol - Verde",
+      "description": null,
+      "price": "94.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/machao_tributo_ao_futebol_verde_709_1_3dc05d0bcb154ad55e5da911765bd4d2.jpg",
+      "category": "Regata Machão",
+      "is_active": true,
+      "external_ref": "709",
+      "product_url": "https://www.hse7e.com.br/regatas-machao/machao-tributo-ao-futebol-verde"
+    },
+    {
+      "name": "Regata Amigo Eu Nunca Fiz - CHUMBO",
+      "description": null,
+      "price": "94.90",
+      "image_url": null,
+      "category": "Regata Machão",
+      "is_active": true,
+      "external_ref": "711",
+      "product_url": "https://www.hse7e.com.br/regatas-machao/regata-amigo-eu-nunca-fiz-chumbo"
+    },
+    {
+      "name": "Regata Bora - Chumbo",
+      "description": null,
+      "price": "89.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/regata_bora_chumbo_451_1_27e34b0e58f4ad525a3fae01f96e220d.jpg",
+      "category": "Regata Machão",
+      "is_active": true,
+      "external_ref": "451",
+      "product_url": "https://www.hse7e.com.br/regatas/regata/regata-bora-chumbo"
+    },
+    {
+      "name": "SHORT PRAIA ESTAMPADO - CONCHAS",
+      "description": null,
+      "price": "89.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/short_praia_estampado_conchas_647_1_c7539cd4b1b0b90de014ac7231d909a4.jpg",
+      "category": "Sale",
+      "is_active": true,
+      "external_ref": "647",
+      "product_url": "https://www.hse7e.com.br/sale/short-praia-estampado-conchas-647"
+    },
+    {
+      "name": "SHORT PRAIA ESTAMPADO - MARROM",
+      "description": "Sale",
+      "price": "89.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/1713544566_prancheta_4.png",
+      "category": "Sale",
+      "is_active": true,
+      "external_ref": "649",
+      "product_url": "https://www.hse7e.com.br/sale"
+    },
+    {
+      "name": "Short Linho Elegance - LARANJA",
+      "description": "Short Linho Elegance",
+      "price": "159.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/1713544566_prancheta_4.png",
+      "category": "Short Linho Elegance",
+      "is_active": true,
+      "external_ref": "603",
+      "product_url": "https://www.hse7e.com.br/shorts/short-linho-elegance"
+    },
+    {
+      "name": "Short Viscose - AZUL MARINHO",
+      "description": "Short Viscose",
+      "price": "99.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/1713544566_prancheta_4.png",
+      "category": "Short Viscose",
+      "is_active": true,
+      "external_ref": "625",
+      "product_url": "https://www.hse7e.com.br/shorts/short-viscose"
+    },
+    {
+      "name": "Short Viscose - BRANCO",
+      "description": "Leve, e super flexível, essas são as principais características que vão fazer você se sentir super confortável ao usar o Short Viscose Brisa. Com coes em elá...",
+      "price": "99.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/short_viscose_branco_617_1_78423282c713502b188137eed3f04fc9.png",
+      "category": "Short Viscose",
+      "is_active": true,
+      "external_ref": "617",
+      "product_url": "https://www.hse7e.com.br/shorts/short-viscose/short-viscose-branco-617"
+    },
+    {
+      "name": "Short Viscose - LARANJA",
+      "description": "Leve, e super flexível, essas são as principais características que vão fazer você se sentir super confortável ao usar o Short Viscose Brisa. Com coes em elá...",
+      "price": "99.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/short_viscose_laranja_619_1_a24406b8403bec48f6b99115d1521c79.png",
+      "category": "Short Viscose",
+      "is_active": true,
+      "external_ref": "619",
+      "product_url": "https://www.hse7e.com.br/shorts/short-viscose/short-viscose-laranja-619"
+    },
+    {
+      "name": "Short Viscose - PRETO",
+      "description": "Leve, e super flexível, essas são as principais características que vão fazer você se sentir super confortável ao usar o Short Viscose Brisa. Com coes em elá...",
+      "price": "99.90",
+      "image_url": null,
+      "category": "Short Viscose",
+      "is_active": true,
+      "external_ref": "623",
+      "product_url": "https://www.hse7e.com.br/shorts/short-viscose/short-viscose-preto-623"
+    },
+    {
+      "name": "Short Viscose - VERDE MUSGO",
+      "description": "Leve, e super flexível, essas são as principais características que vão fazer você se sentir super confortável ao usar o Short Viscose Brisa. Com coes em elá...",
+      "price": "99.90",
+      "image_url": null,
+      "category": "Short Viscose",
+      "is_active": true,
+      "external_ref": "621",
+      "product_url": "https://www.hse7e.com.br/shorts/short-viscose/short-viscose-verde-musgo-621"
+    },
+    {
+      "name": "Bermuda Essenza Linho",
+      "description": null,
+      "price": "199.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/bermuda_essenza_linho_677_1_f08aacdc67647c96e4d15e5bb3cab145.jpg",
+      "category": "Shorts",
+      "is_active": true,
+      "external_ref": "677",
+      "product_url": "https://www.hse7e.com.br/shorts/bermuda-essenza-linho"
+    },
+    {
+      "name": "Board Short Wave 7",
+      "description": "Solicitação de troca ou devolução Toda solicitação de troca ou devolução deve ser comunicada à Central de Atendimento para instruções detalhadas sobre o proc...",
+      "price": "174.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/board_short_wave_7_653_1_ded9f2c802be5b20856000347d7968b8.jpg",
+      "category": "Shorts",
+      "is_active": true,
+      "external_ref": "653",
+      "product_url": "https://www.hse7e.com.br/shorts/board-short-wave-7"
+    },
+    {
+      "name": "Board Short Wave 7 - AZUL",
+      "description": null,
+      "price": "174.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/board_short_wave_7_azul_697_1_7b4f48484b8c2b4c782e83e9598d8fe5.jpg",
+      "category": "Shorts",
+      "is_active": true,
+      "external_ref": "697",
+      "product_url": "https://www.hse7e.com.br/shorts/board-short-wave-7-azul"
+    },
+    {
+      "name": "Board Short Wave 7 - BRANCO",
+      "description": null,
+      "price": "174.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/board_short_wave_7_branco_695_1_f275ceb0b63e42e0641bd74292c9b8ab.jpg",
+      "category": "Shorts",
+      "is_active": true,
+      "external_ref": "695",
+      "product_url": "https://www.hse7e.com.br/shorts/board-short-wave-7-branco"
+    },
+    {
+      "name": "Board Short Wave 7 - OFF",
+      "description": null,
+      "price": "174.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/board_short_wave_7_off_693_3_d119e8548342ae3fa879e2f61ecd1dd4.jpg",
+      "category": "Shorts",
+      "is_active": true,
+      "external_ref": "693",
+      "product_url": "https://www.hse7e.com.br/shorts/board-short-wave-7-off"
+    },
+    {
+      "name": "Board Short Wave 7 - PRETO",
+      "description": null,
+      "price": "174.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/board_short_wave_7_preto_691_1_c3d789331451e61a81716723b119fdad.jpg",
+      "category": "Shorts",
+      "is_active": true,
+      "external_ref": "691",
+      "product_url": "https://www.hse7e.com.br/shorts/board-short-wave-7-preto"
+    },
+    {
+      "name": "Short Linho - AREIA",
+      "description": "Com uma modelagem tradicional e a qualidade das fibras natuarais do Linho, nosso Short Linho é uma ótima escolha pra você que não abre mão do conforto sem p...",
+      "price": "139.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/short_linho_areia_581_1_7be8331dd7c448f1466dff7108205f9c.jpg",
+      "category": "Shorts Linho",
+      "is_active": true,
+      "external_ref": "581",
+      "product_url": "https://www.hse7e.com.br/shorts/shorts-linho/short-linho-areia"
+    },
+    {
+      "name": "Short Linho - CELESTE",
+      "description": "Com uma modelagem tradicional e a qualidade das fibras natuarais do Linho, nosso Short Linho é uma ótima escolha pra você que não abre mão do conforto sem p...",
+      "price": "139.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/short_linho_celeste_725_1_36037d9e9dd8f60203b45f34eb17f845.jpg",
+      "category": "Shorts Linho",
+      "is_active": true,
+      "external_ref": "725",
+      "product_url": "https://www.hse7e.com.br/shorts/short-linho/short-linho-celeste"
+    },
+    {
+      "name": "Short Linho - LARANJA",
+      "description": "Com uma modelagem tradicional e a qualidade das fibras naturais do Linho, nosso Short Linho é uma ótima escolha pra você que não abre mão do conforto sem per...",
+      "price": "139.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/short_linho_laranja_577_1_249026ef91e295ac41f262ccae9b1c6a.jpg",
+      "category": "Shorts Linho",
+      "is_active": true,
+      "external_ref": "577",
+      "product_url": "https://www.hse7e.com.br/shorts/shorts-linho/short-linho-laranja"
+    },
+    {
+      "name": "Short Linho - MARINHO",
+      "description": "Com uma modelagem tradicional e a qualidade das fibras naturais do Linho, nosso Short Linho é uma ótima escolha pra você que não abre mão do conforto sem per...",
+      "price": "139.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/short_linho_marinho_589_1_c34d5bc64eebe4983a9aa4a8526df918.jpg",
+      "category": "Shorts Linho",
+      "is_active": true,
+      "external_ref": "589",
+      "product_url": "https://www.hse7e.com.br/shorts/shorts-linho/short-linho-marinho"
+    },
+    {
+      "name": "Short Linho - MARROM",
+      "description": "Com uma modelagem tradicional e a qualidade das fibras naturais do Linho, nosso Short Linho é uma ótima escolha pra você que não abre mão do conforto sem per...",
+      "price": "139.90",
+      "image_url": null,
+      "category": "Shorts Linho",
+      "is_active": true,
+      "external_ref": "579",
+      "product_url": "https://www.hse7e.com.br/shorts/shorts-linho/short-linho-marrom"
+    },
+    {
+      "name": "Short Linho - OFF",
+      "description": "Com uma modelagem tradicional e a qualidade das fibras naturais do Linho, nosso Short Linho é uma ótima escolha pra você que não abre mão do conforto sem per...",
+      "price": "139.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/short_linho_off_571_1_8243fbfdf22f4b699339f5311f3cd04a.jpeg",
+      "category": "Shorts Linho",
+      "is_active": true,
+      "external_ref": "571",
+      "product_url": "https://www.hse7e.com.br/shorts/shorts-linho/short-linho-off"
+    },
+    {
+      "name": "Short Linho - OLIVA",
+      "description": "Com uma modelagem tradicional e a qualidade das fibras naturais do Linho, nosso Short Linho é uma ótima escolha pra você que não abre mão do conforto sem per...",
+      "price": "139.90",
+      "image_url": null,
+      "category": "Shorts Linho",
+      "is_active": true,
+      "external_ref": "587",
+      "product_url": "https://www.hse7e.com.br/shorts/shorts-linho/short-linho-oliva"
+    },
+    {
+      "name": "Short Linho - PISCINA",
+      "description": "Com uma modelagem tradicional e a qualidade das fibras naturais do Linho, nosso Short Linho é uma ótima escolha pra você que não abre mão do conforto sem per...",
+      "price": "139.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/short_linho_piscina_597_1_e09ea93fa4f766fc2a94bb1994578285.jpg",
+      "category": "Shorts Linho",
+      "is_active": true,
+      "external_ref": "597",
+      "product_url": "https://www.hse7e.com.br/shorts/shorts-linho/short-linho-piscina"
+    },
+    {
+      "name": "Short Linho - ROSA BEBE",
+      "description": "Com uma modelagem tradicional e a qualidade das fibras naturais do Linho, nosso Short Linho é uma ótima escolha pra você que não abre mão do conforto sem per...",
+      "price": "139.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/short_linho_rosa_bebe_595_1_84e3388b0b8c0f5ee04195f43871252b.jpg",
+      "category": "Shorts Linho",
+      "is_active": true,
+      "external_ref": "595",
+      "product_url": "https://www.hse7e.com.br/shorts/shorts-linho/short-linho-rosa-bebe"
+    },
+    {
+      "name": "Short Linho - ROSA PINK",
+      "description": "Shorts Linho",
+      "price": "139.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/1713544566_prancheta_4.png",
+      "category": "Shorts Linho",
+      "is_active": true,
+      "external_ref": "727",
+      "product_url": "https://www.hse7e.com.br/shorts/short-linho"
+    },
+    {
+      "name": "Short Linho - SALMÃO",
+      "description": "Com uma modelagem tradicional e a qualidade das fibras natuarais do Linho, nosso Short Linho é uma ótima escolha pra você que não abre mão do conforto sem p...",
+      "price": "139.90",
+      "image_url": null,
+      "category": "Shorts Linho",
+      "is_active": true,
+      "external_ref": "723",
+      "product_url": "https://www.hse7e.com.br/shorts/short-linho/short-linho-salmao"
+    },
+    {
+      "name": "Short Linho - VERDE MUSGO",
+      "description": "Com uma modelagem tradicional e a qualidade das fibras natuarais do Linho, nosso Short Linho é uma ótima escolha pra você que não abre mão do conforto sem p...",
+      "price": "139.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/short_linho_verde_musgo_575_1_65de7ba9da2447da0c8f14c3b55f3991.jpg",
+      "category": "Shorts Linho",
+      "is_active": true,
+      "external_ref": "575",
+      "product_url": "https://www.hse7e.com.br/shorts/shorts-linho/short-linho-verde-musgo"
+    },
+    {
+      "name": "Short Linho Riviera - AZUL\\/ROSA",
+      "description": "Com uma modelagem exclusiva e a qualidade das fibras natuarais do Linho, nosso Short Linho Riviera é uma ótima escolha pra você que não abre mão do conforto...",
+      "price": "199.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/short_linho_riviera_azul_rosa_717_1_575f3b7bb010ca56dfc1d5510532cd7f.jpg",
+      "category": "Shorts Linho",
+      "is_active": true,
+      "external_ref": "717",
+      "product_url": "https://www.hse7e.com.br/shorts/short-linho/short-linho-riviera-azulrosa"
+    },
+    {
+      "name": "Short Linho Riviera - BRANCO",
+      "description": "Com uma modelagem exclusiva e a qualidade das fibras natuarais do Linho, nosso Short Linho Riviera é uma ótima escolha pra você que não abre mão do conforto...",
+      "price": "199.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/short_linho_riviera_branco_719_1_94f91d8dc091a8e99bdccebe7348efe3.jpg",
+      "category": "Shorts Linho",
+      "is_active": true,
+      "external_ref": "719",
+      "product_url": "https://www.hse7e.com.br/shorts/short-linho/short-linho-riviera-branco"
+    },
+    {
+      "name": "Short Linho Riviera - NATURAL",
+      "description": "Com uma modelagem tradicional e a qualidade das fibras natuarais do Linho, nosso Short Linho é uma ótima escolha pra você que não abre mão do conforto sem p...",
+      "price": "199.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/short_linho_riviera_natural_687_1_374691d9ac24439cc35638adab473441.jpg",
+      "category": "Shorts Linho",
+      "is_active": true,
+      "external_ref": "687",
+      "product_url": "https://www.hse7e.com.br/shorts/shorts-linho/short-linho-riviera-natural"
+    },
+    {
+      "name": "Short Linho Riviera - NATURAL MUFFIM",
+      "description": "Com uma modelagem tradicional e a qualidade das fibras natuarais do Linho, nosso Short Linho é uma ótima escolha pra você que não abre mão do conforto sem p...",
+      "price": "199.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/short_linho_riviera_natural_muffim_685_1_55116dd1c5f2f8db72a4ba6c19468744.jpg",
+      "category": "Shorts Linho",
+      "is_active": true,
+      "external_ref": "685",
+      "product_url": "https://www.hse7e.com.br/shorts/shorts-linho/short-linho-riviera-natural-muffim"
+    },
+    {
+      "name": "Short Linho Riviera - PRETO\\/VERDE",
+      "description": "Com uma modelagem exclusiva e a qualidade das fibras natuarais do Linho, nosso Short Linho Riviera é uma ótima escolha pra você que não abre mão do conforto...",
+      "price": "199.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/short_linho_riviera_preto_verde_721_1_a50ae0d646ce0f14b3a6abd8576417f7.jpg",
+      "category": "Shorts Linho",
+      "is_active": true,
+      "external_ref": "721",
+      "product_url": "https://www.hse7e.com.br/shorts/short-linho/short-linho-riviera-pretoverde"
+    },
+    {
+      "name": "Short Linho Riviera - TERRA",
+      "description": "Com uma modelagem tradicional e a qualidade das fibras natuarais do Linho, nosso Short Linho é uma ótima escolha pra você que não abre mão do conforto sem p...",
+      "price": "199.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/short_linho_riviera_terra_689_1_19d95ad9f1bf365c7964632df62a04b8.jpg",
+      "category": "Shorts Linho",
+      "is_active": true,
+      "external_ref": "689",
+      "product_url": "https://www.hse7e.com.br/shorts/short-linho-riviera-terra"
+    },
+    {
+      "name": "Short Linho Riviera - VERDE",
+      "description": "Com uma modelagem tradicional e a qualidade das fibras natuarais do Linho, nosso Short Linho é uma ótima escolha pra você que não abre mão do conforto sem p...",
+      "price": "199.90",
+      "image_url": "https://images.tcdn.com.br/img/img_prod/1294883/short_linho_riviera_verde_683_1_7a312bc3630196ae7f7960a512193ec7.jpg",
+      "category": "Shorts Linho",
+      "is_active": true,
+      "external_ref": "683",
+      "product_url": "https://www.hse7e.com.br/shorts/shorts-linho/short-linho-riviera-verde"
+    }
+  ],
+  "catalog_admin_options": {
+    "delete_all_catalog": {
+      "enabled": true,
+      "method": "DELETE",
+      "endpoint": "/api/v1/admin/catalog/purge-all",
+      "description": "Exclui todos os itens do catalogo da empresa",
+      "requires_admin_mode": true,
+      "confirm_phrase": "EXCLUIR CATALOGO"
+    },
+    "safe_alternative_without_endpoint": {
+      "method": "PATCH",
+      "endpoint": "/api/v1/admin/catalog/{item_id}",
+      "description": "Desativar em lote (is_active=false) caso purge-all nao exista"
+    }
+  },
+  "global_fallback": {
+    "text": "Nao entendi 😅\\nVoce quer: visitar loja, retirar pedido, ver catalogo, saber horario ou falar com atendente?",
+    "suggestions": [
+      "Visitar loja",
+      "Retirar pedido",
+      "Ver catalogo",
+      "Horario da loja",
+      "Falar com atendente"
+    ]
+  },
+  "timeouts": {
+    "after_15m": "Oi {{name}}! So passando para ver se ainda posso te ajudar com algo 😊",
+    "after_24h": "Vou encerrar nossa conversa por enquanto, mas quando quiser e so me chamar!"
+  },
+  "analytics": {
+    "events": [
+      "flow_started",
+      "state_viewed",
+      "entity_collected",
+      "catalog_category_selected",
+      "catalog_product_selected",
+      "conversion_completed",
+      "handoff_requested",
+      "timeout_15m",
+      "timeout_24h",
+      "memory_hit",
+      "memory_miss",
+      "memory_saved",
+      "memory_expired"
+    ]
+  },
+  "catalog_meta": {
+    "source": "h7_sitemap",
+    "includes_inactive": true,
+    "product_count": 113
+  }
+}

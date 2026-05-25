@@ -1,0 +1,51 @@
+databases:
+  - name: chatflow-db
+    plan: free
+    databaseName: chatflow
+    user: chatflow
+
+services:
+  - type: web
+    name: chatflow-api
+    plan: free
+    runtime: python
+    region: oregon
+    autoDeploy: true
+    healthCheckPath: /health
+    buildCommand: pip install -r requirements.txt
+    startCommand: >
+      sh -c '
+      case "$DATABASE_URL" in
+        postgres://*) export DATABASE_URL="postgresql+psycopg://${DATABASE_URL#postgres://}" ;;
+        postgresql://*) export DATABASE_URL="postgresql+psycopg://${DATABASE_URL#postgresql://}" ;;
+      esac;
+      alembic upgrade head &&
+      uvicorn app.main:create_app --factory --host 0.0.0.0 --port $PORT
+      '
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: ENVIRONMENT
+        value: prod
+      - key: DATABASE_URL
+        fromDatabase:
+          name: chatflow-db
+          property: connectionString
+      - key: APP_BASE_URL
+        sync: false
+      - key: DEFAULT_COMPANY_ID
+        sync: false
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: META_APP_SECRET
+        sync: false
+      - key: INSTAGRAM_ACCESS_TOKEN
+        sync: false
+      - key: INSTAGRAM_VERIFY_TOKEN
+        sync: false
+      - key: WHATSAPP_VERIFY_TOKEN
+        sync: false
+      - key: EVOLUTION_API_BASE_URL
+        sync: false
+      - key: EVOLUTION_API_TOKEN
+        sync: false

@@ -1,0 +1,97 @@
+services:
+  # ── Reverse Proxy (HTTPS automatico) ──
+  caddy:
+    image: caddy:2-alpine
+    container_name: chatflow-caddy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    environment:
+      DOMAIN: ${DOMAIN}
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ── Chatflow Backend ──
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: chatflow-app
+    expose:
+      - "8000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://chatflow:${DB_PASSWORD}@postgres:5432/chatflow
+      EVOLUTION_API_BASE_URL: http://evolution:8080
+      APP_BASE_URL: http://app:8000
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ── PostgreSQL ──
+  postgres:
+    image: postgres:16-alpine
+    container_name: chatflow-postgres
+    expose:
+      - "5432"
+    environment:
+      POSTGRES_DB: chatflow
+      POSTGRES_USER: chatflow
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chatflow -d chatflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # ── Evolution API (WhatsApp) ──
+  evolution:
+    image: evoapicloud/evolution-api:v2.3.6
+    container_name: chatflow-evolution
+    expose:
+      - "8080"
+    environment:
+      SERVER_URL: http://localhost:8080
+      AUTHENTICATION_TYPE: apikey
+      AUTHENTICATION_API_KEY: ${EVOLUTION_API_TOKEN}
+      AUTHENTICATION_EXPOSE_IN_FETCH_INSTANCES: "false"
+      DATABASE_PROVIDER: postgresql
+      DATABASE_CONNECTION_URI: postgresql://chatflow:${DB_PASSWORD}@postgres:5432/chatflow
+      DATABASE_CONNECTION_CLIENT_NAME: evolution
+      DATABASE_SAVE_DATA_INSTANCE: "true"
+      DATABASE_SAVE_DATA_NEW_MESSAGE: "true"
+      DATABASE_SAVE_MESSAGE_UPDATE: "true"
+      DATABASE_SAVE_DATA_CONTACTS: "false"
+      DATABASE_SAVE_DATA_CHATS: "false"
+      DATABASE_SAVE_DATA_HISTORIC: "false"
+      DATABASE_SAVE_DATA_LABELS: "false"
+      CACHE_REDIS_ENABLED: "false"
+      CACHE_LOCAL_ENABLED: "true"
+      CONFIG_SESSION_PHONE_VERSION: "2.3000.1033773198"
+      LOG_LEVEL: WARN
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    volumes:
+      - evolution_instances:/evolution/instances
+      - evolution_store:/evolution/store
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:
+  evolution_instances:
+  evolution_store:

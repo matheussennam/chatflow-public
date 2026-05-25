@@ -1,0 +1,1951 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chatflow — Atendimento Automático para Lojas de Roupa</title>
+    <meta name="description" content="Automatize o atendimento da sua loja de roupa no WhatsApp e Instagram. Respostas instantâneas, 24h por dia." />
+    <meta property="og:title" content="Chatflow — Atendimento Automático para Lojas de Roupa" />
+    <meta property="og:description" content="Automatize o atendimento da sua loja no WhatsApp e Instagram. Respostas instantâneas, 24h por dia." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://getchatflow.com" />
+    <meta property="og:image" content="https://getchatflow.com/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Chatflow — Atendimento Automático para Lojas de Roupa" />
+    <meta name="twitter:description" content="Automatize o atendimento da sua loja no WhatsApp e Instagram." />
+    <link rel="stylesheet" href="/styles.css?v=19" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>" />
+  </head>
+  <body>
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ═══════════════════════════════════
+         LANDING PAGE
+         ═══════════════════════════════════ -->
+    <div class="landing" id="landing">
+      <nav class="landing-nav">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </div>
+          Chatflow
+        </div>
+        <!-- Mobile hamburger menu button (hidden on desktop) -->
+        <button class="mobile-menu-btn" id="landingMenuBtn" type="button" aria-label="Menu">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="nav-links" id="landingNavLinks">
+          <a href="#beneficios">Benefícios</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#funcionalidades">Recursos</a>
+          <a href="#precos">Preços</a>
+          <a href="#faq">FAQ</a>
+          <button class="btn btn-primary" onclick="showLoginPage()">Entrar</button>
+        </div>
+      </nav>
+
+      <section class="hero-section">
+        <div class="hero-flex">
+          <div class="hero-text">
+            <div class="hero-badge">
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              Feito para lojas de roupa
+            </div>
+            <h1>Automatize o atendimento<br/>da sua loja no <span class="highlight">WhatsApp</span><br/>e <span class="highlight">Instagram</span></h1>
+            <p class="hero-sub">
+              Responda clientes automaticamente sobre tamanhos, trocas, entregas e promoções.
+              Sem perder vendas, mesmo fora do horário.
+            </p>
+            <div class="hero-ctas">
+              <button class="btn btn-primary btn-lg" onclick="showSignupPage()">Começar agora</button>
+              <a href="#como-funciona" class="btn btn-secondary btn-lg">Ver como funciona</a>
+            </div>
+          </div>
+          <div class="hero-chat-mockup">
+            <div class="chat-mockup-header">
+              <div class="chat-mockup-avatar">🛍️</div>
+              <div>
+                <div class="chat-mockup-name">Moda Fashion Bot</div>
+                <div class="chat-mockup-status">online</div>
+              </div>
+            </div>
+            <div class="chat-mockup-body">
+              <div class="chat-bubble chat-incoming">
+                Oi, qual tamanho devo pedir? Uso 40 normalmente
+              </div>
+              <div class="chat-bubble chat-outgoing">
+                Olá! Para tamanho 40, recomendo nosso M (40-42). Quer ver a tabela completa?
+              </div>
+              <div class="chat-bubble chat-incoming">
+                Sim, por favor!
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Social proof counter bar -->
+      <section class="counter-section">
+        <div class="counter-grid">
+          <div class="counter-item">
+            <div class="counter-value" data-target="500" data-suffix="+">0</div>
+            <div class="counter-label">Lojas ativas</div>
+          </div>
+          <div class="counter-item">
+            <div class="counter-value" data-target="50000" data-suffix="+" data-format="k">0</div>
+            <div class="counter-label">Mensagens/mês</div>
+          </div>
+          <div class="counter-item">
+            <div class="counter-value" data-target="98" data-suffix="%">0</div>
+            <div class="counter-label">Satisfação</div>
+          </div>
+          <div class="counter-item">
+            <div class="counter-value">24/7</div>
+            <div class="counter-label">Disponível</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="benefits-section" id="beneficios">
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <div class="benefit-icon blue">
+              <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h3>Resposta instantânea</h3>
+            <p>Seu cliente perguntou sobre tamanho? A resposta sai em segundos. Sem espera, sem perder venda.</p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon green">
+              <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <h3>Atende 24h por dia</h3>
+            <p>Mesmo de madrugada ou no feriado, suas respostas automáticas estão lá. Nunca mais perca um cliente.</p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon yellow">
+              <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3>Menos trabalho manual</h3>
+            <p>Chega de responder as mesmas perguntas 50 vezes por dia. O bot cuida do repetitivo, você foca no que importa.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="how-section" id="como-funciona">
+        <div class="how-inner">
+          <h2 class="section-title">Como funciona</h2>
+          <p class="section-sub">Em 3 passos simples você automatiza o atendimento da sua loja</p>
+          <div class="steps-grid">
+            <div class="step">
+              <div class="step-num">1</div>
+              <h4>Conecte seus canais</h4>
+              <p>Integre seu WhatsApp Business e Instagram em minutos. Sem complicação técnica.</p>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <h4>Configure as respostas</h4>
+              <p>Use nossos modelos prontos para loja de roupa ou crie suas próprias regras de resposta.</p>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <h4>Deixe o bot trabalhar</h4>
+              <p>Acompanhe as conversas no painel. Quando precisar, assuma o atendimento com um clique.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="features-section" id="funcionalidades">
+        <h2 class="section-title">Tudo que sua loja precisa</h2>
+        <p class="section-sub">Recursos pensados para o dia a dia de quem vende roupa</p>
+        <div class="features-grid">
+          <div class="feature-item">
+            <div class="feat-icon">📏</div>
+            <h4>Tabela de tamanhos</h4>
+            <p>Resposta automática com guia de tamanhos P, M, G, GG</p>
+          </div>
+          <div class="feature-item">
+            <div class="feat-icon">🔄</div>
+            <h4>Trocas e devoluções</h4>
+            <p>Política de troca explicada automaticamente</p>
+          </div>
+          <div class="feature-item">
+            <div class="feat-icon">🚚</div>
+            <h4>Prazo de entrega</h4>
+            <p>Informações de frete e prazo sem você digitar nada</p>
+          </div>
+          <div class="feature-item">
+            <div class="feat-icon">💳</div>
+            <h4>Formas de pagamento</h4>
+            <p>PIX, cartão, boleto — tudo respondido automaticamente</p>
+          </div>
+          <div class="feature-item">
+            <div class="feat-icon">🏷️</div>
+            <h4>Promoções e cupons</h4>
+            <p>Divulgue ofertas ativas quando o cliente perguntar</p>
+          </div>
+          <div class="feature-item">
+            <div class="feat-icon">📦</div>
+            <h4>Rastreio de pedido</h4>
+            <p>Orientação automática para rastrear a encomenda</p>
+          </div>
+          <div class="feature-item">
+            <div class="feat-icon">👤</div>
+            <h4>Transferência para atendente</h4>
+            <p>O cliente pede atendente? Você assume na hora</p>
+          </div>
+          <div class="feature-item">
+            <div class="feat-icon">📊</div>
+            <h4>Painel de conversas</h4>
+            <p>Veja todas as conversas, filtre por status e canal</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials section -->
+      <section class="testimonials-section" id="depoimentos">
+        <h2 class="section-title">O que nossos clientes dizem</h2>
+        <p class="section-sub">Lojistas de roupa que transformaram seu atendimento</p>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"Reduziu 70% das perguntas repetitivas. Antes eu passava o dia respondendo sobre tamanho e troca, agora o bot cuida de tudo isso sozinho."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">JS</div>
+              <div>
+                <div class="testimonial-name">Juliana S.</div>
+                <div class="testimonial-store">Loja Dress Code</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"O bot responde sobre tamanho enquanto eu foco nas vendas. Meu faturamento subiu porque consigo dar atenção aos clientes que realmente precisam de mim."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">CM</div>
+              <div>
+                <div class="testimonial-name">Carlos M.</div>
+                <div class="testimonial-store">Street Wear SP</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"Meus clientes adoram a resposta rápida sobre entrega. Antes demoravam horas pra ter uma resposta, agora é instantâneo. Super recomendo!"</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">AR</div>
+              <div>
+                <div class="testimonial-name">Ana Paula R.</div>
+                <div class="testimonial-store">Boutique Flora</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing section -->
+      <section class="pricing-section" id="precos">
+        <h2 class="section-title">Planos e preços</h2>
+        <p class="section-sub">Escolha o plano ideal para o tamanho da sua loja</p>
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <div class="pricing-name">Starter</div>
+            <div class="pricing-price">R$97<span>/mês</span></div>
+            <ul class="pricing-features">
+              <li><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--green)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 1 canal (WhatsApp ou Instagram)</li>
+              <li><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--green)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 500 mensagens/mês</li>
+              <li><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--green)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 10 templates de resposta</li>
+              <li><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--green)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Suporte por email</li>
+            </ul>
+            <button class="btn btn-secondary btn-lg" onclick="showSignupPage('starter')" style="width:100%;">Começar agora</button>
+          </div>
+          <div class="pricing-card pricing-featured">
+            <div class="pricing-badge">Mais popular</div>
+            <div class="pricing-name">Pro</div>
+            <div class="pricing-price">R$197<span>/mês</span></div>
+            <ul class="pricing-features">
+              <li><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--green)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 2 canais (WhatsApp + Instagram)</li>
+              <li><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--green)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Mensagens ilimitadas</li>
+              <li><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--green)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Templates ilimitados</li>
+              <li><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--green)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Suporte prioritário</li>
+              <li><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--green)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Exportação CSV</li>
+            </ul>
+            <button class="btn btn-primary btn-lg" onclick="showSignupPage('pro')" style="width:100%;">Começar agora</button>
+          </div>
+          <div class="pricing-card">
+            <div class="pricing-name">Business</div>
+            <div class="pricing-price">R$397<span>/mês</span></div>
+            <ul class="pricing-features">
+              <li><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--green)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Canais ilimitados</li>
+              <li><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--green)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Tudo do Pro incluído</li>
+              <li><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--green)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> API access</li>
+              <li><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--green)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> White label</li>
+              <li><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--green)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Suporte dedicado</li>
+            </ul>
+            <a class="btn btn-secondary btn-lg" href="https://wa.me/5511999999999?text=Oi!%20Quero%20saber%20mais%20sobre%20o%20plano%20Business%20do%20Chatflow" target="_blank" style="width:100%; text-align:center;">Falar com vendas</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ section -->
+      <section class="faq-section" id="faq">
+        <h2 class="section-title">Perguntas frequentes</h2>
+        <p class="section-sub">Tire suas dúvidas sobre o Chatflow</p>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question" type="button" onclick="toggleFaq(this)">
+              <span>Preciso saber programar?</span>
+              <svg class="faq-chevron" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <p>Não, tudo é configurado pelo painel visual. Você só precisa escolher as palavras-chave e escrever as respostas. Não precisa de nenhum conhecimento técnico.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" onclick="toggleFaq(this)">
+              <span>Funciona com meu número de WhatsApp?</span>
+              <svg class="faq-chevron" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <p>Sim, integramos via WhatsApp Business API. Você pode usar seu número comercial existente ou criar um novo. A configuração leva poucos minutos.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" onclick="toggleFaq(this)">
+              <span>Posso personalizar as respostas?</span>
+              <svg class="faq-chevron" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <p>Sim, 100%. Você cria suas próprias regras de resposta com as palavras-chave da sua loja. Também oferecemos modelos prontos para lojas de roupa que você pode personalizar.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" onclick="toggleFaq(this)">
+              <span>E se o cliente quiser falar com um humano?</span>
+              <svg class="faq-chevron" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <p>O bot detecta automaticamente e transfere a conversa para você. Basta configurar as palavras-chave de transferência (como "atendente", "humano", "vendedor") e o bot para de responder e te notifica.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" onclick="toggleFaq(this)">
+              <span>Tem contrato de fidelidade?</span>
+              <svg class="faq-chevron" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <p>Não, cancele quando quiser. Nossos planos são mensais sem fidelidade. Você pode fazer upgrade, downgrade ou cancelar a qualquer momento pelo painel.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-section">
+        <h2>Pronto para vender mais?</h2>
+        <p>Comece a automatizar o atendimento da sua loja agora mesmo</p>
+        <button class="btn btn-primary btn-lg" onclick="showSignupPage()">Começar agora — é grátis por 7 dias</button>
+      </section>
+
+      <footer class="landing-footer">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="logo">
+              <div class="logo-icon">
+                <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+              </div>
+              Chatflow
+            </div>
+            <p>Atendimento automático inteligente para sua loja</p>
+          </div>
+          <div class="footer-links">
+            <h4>Produto</h4>
+            <a href="#beneficios">Benefícios</a>
+            <a href="#funcionalidades">Recursos</a>
+            <a href="#precos">Preços</a>
+            <a href="#faq">FAQ</a>
+          </div>
+          <div class="footer-links">
+            <h4>Legal</h4>
+            <a href="#" onclick="showTermsPage(); return false;">Termos de Serviço</a>
+            <a href="#" onclick="showPrivacyPage(); return false;">Política de Privacidade</a>
+          </div>
+          <div class="footer-links">
+            <h4>Contato</h4>
+            <a href="https://wa.me/5511999999999" target="_blank">WhatsApp</a>
+            <a href="mailto:contato@getchatflow.com">contato@getchatflow.com</a>
+            <a href="https://instagram.com/getchatflow" target="_blank">Instagram</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          Chatflow &copy; 2025 — Todos os direitos reservados
+        </div>
+      </footer>
+    </div>
+
+    <!-- ═══════════════════════════════════
+         LOGIN PAGE
+         ═══════════════════════════════════ -->
+    <div class="login-page" id="loginPage" hidden>
+      <div class="login-card">
+        <div class="logo-center">
+          <div class="logo-icon">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </div>
+          <span>Chatflow</span>
+        </div>
+        <h1>Entrar no painel</h1>
+        <p class="login-sub">Acesse o painel de atendimento da sua loja</p>
+        <div class="field">
+          <span>Email</span>
+          <input id="loginEmail" type="email" placeholder="seu@email.com" />
+        </div>
+        <div class="field">
+          <span>Senha</span>
+          <input id="loginPassword" type="password" placeholder="sua senha" />
+        </div>
+        <button id="btnLogin" class="btn btn-primary" style="width:100%; margin-top:8px" type="button">Entrar</button>
+        <p id="loginError" class="error"></p>
+        <p style="text-align:center; margin-top:16px">
+          <span style="font-size:13px; color:var(--muted)">Não tem conta? </span>
+          <a href="#" onclick="showSignupPage(); return false;" style="font-size:13px;">Criar conta</a>
+        </p>
+        <p style="text-align:center; margin-top:8px">
+          <a href="#" onclick="showLandingPage(); return false;" style="font-size:13px; color:var(--muted)">← Voltar para o site</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════
+         SIGNUP PAGE
+         ═══════════════════════════════════ -->
+    <div class="login-page" id="signupPage" hidden>
+      <div class="login-card">
+        <div class="logo-center">
+          <div class="logo-icon">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </div>
+          <span>Chatflow</span>
+        </div>
+        <h1>Criar sua conta</h1>
+        <p class="login-sub">Comece grátis — 7 dias de teste sem compromisso</p>
+        <div class="field">
+          <span>Seu nome</span>
+          <input id="signupName" type="text" placeholder="Nome completo" />
+        </div>
+        <div class="field">
+          <span>Email</span>
+          <input id="signupEmail" type="email" placeholder="seu@email.com" />
+        </div>
+        <div class="field">
+          <span>Senha</span>
+          <input id="signupPassword" type="password" placeholder="Mínimo 8 caracteres (letra + número)" />
+        </div>
+        <div class="field">
+          <span>Confirmar senha</span>
+          <input id="signupPasswordConfirm" type="password" placeholder="Repita a senha" />
+        </div>
+        <input type="hidden" id="signupPlan" value="starter" />
+        <button id="btnSignup" class="btn btn-primary" style="width:100%; margin-top:8px" type="button">Criar conta grátis</button>
+        <p id="signupError" class="error"></p>
+        <p style="text-align:center; margin-top:16px">
+          <span style="font-size:13px; color:var(--muted)">Já tem conta? </span>
+          <a href="#" onclick="showLoginPage(); return false;" style="font-size:13px;">Entrar</a>
+        </p>
+        <p style="text-align:center; margin-top:8px">
+          <a href="#" onclick="showLandingPage(); return false;" style="font-size:13px; color:var(--muted)">← Voltar para o site</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════
+         TERMS OF SERVICE
+         ═══════════════════════════════════ -->
+    <div class="login-page" id="termsPage" hidden>
+      <div class="login-card" style="max-width:800px; max-height:90vh; overflow-y:auto;">
+        <h1>Termos de Serviço</h1>
+        <div class="legal-content">
+          <p><strong>Última atualização:</strong> Fevereiro de 2025</p>
+
+          <h2>1. Aceitação dos Termos</h2>
+          <p>Ao utilizar o Chatflow, você concorda com estes Termos de Serviço. Se não concordar, não utilize a plataforma.</p>
+
+          <h2>2. Descrição do Serviço</h2>
+          <p>O Chatflow é uma plataforma de automação de atendimento via WhatsApp e Instagram, oferecida como serviço (SaaS). Fornecemos ferramentas para criação de respostas automáticas, gestão de conversas, catálogo de produtos e captura de leads.</p>
+
+          <h2>3. Cadastro e Conta</h2>
+          <p>Você é responsável por manter a confidencialidade das suas credenciais de acesso. Todas as atividades realizadas em sua conta são de sua responsabilidade.</p>
+
+          <h2>4. Planos e Pagamento</h2>
+          <p>Os planos são cobrados mensalmente. Todos os novos cadastros incluem 7 dias de teste gratuito. Após o período de teste, a cobrança será realizada automaticamente conforme o plano escolhido.</p>
+
+          <h2>5. Uso Aceitável</h2>
+          <p>Você concorda em não utilizar o Chatflow para envio de spam, conteúdo ilegal, assédio ou qualquer atividade que viole as políticas do WhatsApp ou Instagram.</p>
+
+          <h2>6. Limitação de Responsabilidade</h2>
+          <p>O Chatflow é fornecido "como está". Não garantimos disponibilidade ininterrupta do serviço. Não nos responsabilizamos por perdas decorrentes de falhas técnicas ou indisponibilidade temporária.</p>
+
+          <h2>7. Cancelamento</h2>
+          <p>Você pode cancelar sua assinatura a qualquer momento. O acesso continua até o final do período já pago. Não há reembolso proporcional.</p>
+
+          <h2>8. Modificações</h2>
+          <p>Podemos atualizar estes termos periodicamente. Notificaremos sobre mudanças significativas por email.</p>
+
+          <h2>9. Contato</h2>
+          <p>Para dúvidas sobre estes termos, entre em contato pelo email contato@getchatflow.com.</p>
+        </div>
+        <p style="text-align:center; margin-top:24px;">
+          <a href="#" onclick="showLandingPage(); return false;">← Voltar para o site</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════
+         PRIVACY POLICY
+         ═══════════════════════════════════ -->
+    <div class="login-page" id="privacyPage" hidden>
+      <div class="login-card" style="max-width:800px; max-height:90vh; overflow-y:auto;">
+        <h1>Política de Privacidade</h1>
+        <div class="legal-content">
+          <p><strong>Última atualização:</strong> Fevereiro de 2025</p>
+
+          <h2>1. Dados Coletados</h2>
+          <p>Coletamos as informações fornecidas por você no cadastro (nome, email) e dados gerados pelo uso da plataforma (conversas, templates, configurações). Também coletamos dados de mensagens trocadas com seus clientes para o funcionamento do serviço de automação.</p>
+
+          <h2>2. Uso dos Dados</h2>
+          <p>Seus dados são utilizados exclusivamente para: (a) fornecer e manter o serviço; (b) processar pagamentos; (c) enviar comunicações sobre o serviço; (d) melhorar a plataforma.</p>
+
+          <h2>3. Armazenamento</h2>
+          <p>Os dados são armazenados em servidores seguros com criptografia. Mantemos seus dados enquanto sua conta estiver ativa ou conforme necessário para cumprir obrigações legais.</p>
+
+          <h2>4. Compartilhamento</h2>
+          <p>Não vendemos seus dados. Compartilhamos informações apenas com: (a) provedores de serviço (hospedagem, pagamento); (b) quando exigido por lei.</p>
+
+          <h2>5. Seus Direitos</h2>
+          <p>Você tem direito a: acessar seus dados, corrigir informações incorretas, solicitar exclusão dos seus dados, e exportar seus dados. Para exercer esses direitos, entre em contato conosco.</p>
+
+          <h2>6. Cookies</h2>
+          <p>Utilizamos localStorage para manter sua sessão ativa. Não utilizamos cookies de rastreamento de terceiros.</p>
+
+          <h2>7. Segurança</h2>
+          <p>Empregamos medidas de segurança técnicas e organizacionais para proteger seus dados, incluindo criptografia de senhas e comunicação via HTTPS.</p>
+
+          <h2>8. Contato</h2>
+          <p>Para questões sobre privacidade, entre em contato pelo email contato@getchatflow.com.</p>
+        </div>
+        <p style="text-align:center; margin-top:24px;">
+          <a href="#" onclick="showLandingPage(); return false;">← Voltar para o site</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════
+         DASHBOARD
+         ═══════════════════════════════════ -->
+    <div class="dashboard" id="dashboard" hidden>
+      <!-- Mobile Header -->
+      <div class="mobile-header">
+        <button class="burger-btn" id="burgerBtn" type="button">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="logo" style="font-size:18px; font-weight:800;">
+          <div class="logo-icon" style="width:28px; height:28px; background:var(--accent); border-radius:6px; display:grid; place-items:center; color:#fff; font-size:14px;">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </div>
+          Chatflow
+        </div>
+      </div>
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="logo">
+            <div class="logo-icon">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            </div>
+            Chatflow
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+          <button class="nav-item active" data-page="home" type="button">
+            <span class="nav-icon">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </span>
+            Início
+          </button>
+          <button class="nav-item" data-page="templates" data-admin-only="true" type="button">
+            <span class="nav-icon">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            </span>
+            Respostas Automáticas
+          </button>
+          <button class="nav-item" data-page="automations" data-admin-only="true" type="button">
+            <span class="nav-icon">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </span>
+            Automações
+          </button>
+          <button class="nav-item" data-page="blueprints" data-admin-only="true" type="button">
+            <span class="nav-icon">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M15 4V2"/><path d="M15 16v-2"/><path d="M8 9h2"/><path d="M20 9h2"/><path d="M17.8 11.8L19 13"/><path d="M15 9h0"/><path d="M17.8 6.2L19 5"/><path d="M11 6.2L9.7 5"/><path d="M11 11.8l-1.3 1.2"/><path d="M12 22h4a2 2 0 002-2v-1a1 1 0 00-1-1h-3a1 1 0 01-1-1v-1a2 2 0 012-2h3"/></svg>
+            </span>
+            AI Blueprint
+          </button>
+          <button class="nav-item" data-page="catalog" data-admin-only="true" type="button">
+            <span class="nav-icon">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            </span>
+            Catálogo
+          </button>
+          <button class="nav-item" data-page="leads" type="button">
+            <span class="nav-icon">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+            </span>
+            Contatos
+          </button>
+          <button class="nav-item" data-page="appointments" type="button">
+            <span class="nav-icon">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </span>
+            Agendamentos
+          </button>
+          <button class="nav-item" data-page="coupons" type="button">
+            <span class="nav-icon">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+            </span>
+            Cupons
+          </button>
+          <button class="nav-item" data-page="conversations" type="button">
+            <span class="nav-icon">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            </span>
+            Conversas
+          </button>
+          <button class="nav-item" data-page="settings" type="button">
+            <span class="nav-icon">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+            </span>
+            Configurações
+          </button>
+
+          <button class="nav-item" data-page="chat-test" type="button">
+            <span class="nav-icon">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+            </span>
+            Chat de Teste
+          </button>
+
+        </nav>
+        <div class="sidebar-footer">
+          <button class="nav-item" id="btnLogout" type="button">
+            <span class="nav-icon">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </span>
+            Sair
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <div class="main-content">
+
+        <!-- PAGE: Home -->
+        <div class="page" id="page-home">
+          <div class="page-header">
+            <h1>Painel de Atendimento</h1>
+            <p>Visão geral da sua loja</p>
+          </div>
+          <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+              <div class="stat-icon">💬</div>
+              <div class="stat-label">Total de conversas</div>
+              <div class="stat-value" id="statTotal">—</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">🟢</div>
+              <div class="stat-label">Conversas ativas</div>
+              <div class="stat-value" id="statOpen">—</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">🟡</div>
+              <div class="stat-label">Com atendente</div>
+              <div class="stat-value" id="statHandoff">—</div>
+            </div>
+            <div class="stat-card" id="statTemplatesCard" data-admin-module="true">
+              <div class="stat-icon">📋</div>
+              <div class="stat-label">Respostas ativas</div>
+              <div class="stat-value" id="statTemplates">—</div>
+            </div>
+          </div>
+
+          <!-- Channel status indicators -->
+          <div class="card channel-status-card" style="margin-bottom:20px;">
+            <div class="card-header">
+              <h2>Status dos canais</h2>
+              <p>Conexão dos seus canais de atendimento</p>
+            </div>
+            <div class="channel-status-grid">
+              <div class="channel-status-item" id="channelWhatsApp">
+                <div class="channel-status-icon whatsapp">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                </div>
+                <div class="channel-status-info">
+                  <div class="channel-status-name">WhatsApp</div>
+                  <div class="channel-status-state" id="whatsappStatus">
+                    <span class="status-dot status-pending"></span> Verificando...
+                  </div>
+                </div>
+                <div class="channel-status-actions" id="whatsappActions"></div>
+              </div>
+              <div class="channel-status-item" id="channelInstagram">
+                <div class="channel-status-icon instagram">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                </div>
+                <div class="channel-status-info">
+                  <div class="channel-status-name">Instagram</div>
+                  <div class="channel-status-state" id="instagramStatus">
+                    <span class="status-dot status-pending"></span> Verificando...
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- QR Code Modal -->
+          <div class="step-editor-overlay" id="qrCodeOverlay" hidden>
+            <div class="step-editor-modal qr-code-modal">
+              <div class="step-editor-header">
+                <h3>Conectar WhatsApp</h3>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnCloseQrCode" style="font-size:22px; min-width:auto; padding:4px 8px;">&#10005;</button>
+              </div>
+              <div id="qrCodeContent" style="text-align:center; padding:24px 20px;">
+                <p style="margin-bottom:16px; color:var(--muted);">Abra o WhatsApp no celular &gt; Dispositivos conectados &gt; Conectar dispositivo</p>
+                <div id="qrCodeCanvas" style="margin:0 auto 16px; display:flex; justify-content:center;"></div>
+                <div id="pairingCodeText" style="font-family:monospace; font-size:20px; letter-spacing:3px; font-weight:700; margin-bottom:8px;"></div>
+                <p id="qrStatusText" style="color:var(--muted); font-size:13px;">Aguardando leitura do QR code...</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Onboarding checklist -->
+          <div class="card onboarding" id="onboardingCard" style="margin-bottom:20px;">
+            <div class="card-header">
+              <h2>Configure sua loja</h2>
+              <p>Complete os passos para começar a usar o Chatflow</p>
+            </div>
+            <div class="onboarding-steps">
+              <div class="onboarding-step" data-check="templates" id="onboardingTemplates" data-admin-module="true">
+                <div class="onboarding-check">
+                  <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="onboarding-info">
+                  <strong>Criar primeira resposta automática</strong>
+                  <p>Configure pelo menos 1 resposta automática</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" onclick="navigateTo('templates')" type="button">Configurar</button>
+              </div>
+              <div class="onboarding-step" data-check="handoff" id="onboardingHandoff">
+                <div class="onboarding-check">
+                  <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="onboarding-info">
+                  <strong>Configurar transferência para atendente</strong>
+                  <p>Defina quando o bot transfere a conversa para você</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" onclick="navigateTo('settings')" type="button">Configurar</button>
+              </div>
+              <div class="onboarding-step" data-check="webhook" id="onboardingWebhook">
+                <div class="onboarding-check">
+                  <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="onboarding-info">
+                  <strong>Testar webhook</strong>
+                  <p>Envie uma mensagem de teste para validar</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" onclick="navigateTo('chat-test')" type="button">Testar</button>
+              </div>
+              <div class="onboarding-step" data-check="conversations" id="onboardingConversations">
+                <div class="onboarding-check">
+                  <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="onboarding-info">
+                  <strong>Verificar conversas</strong>
+                  <p>Confira as conversas no painel</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" onclick="navigateTo('conversations')" type="button">Ver</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h2>Ações rápidas</h2>
+              </div>
+              <div style="display:grid; gap:8px;">
+                <button class="btn btn-primary" onclick="navigateTo('templates')" type="button" style="width:100%; justify-content:flex-start;" data-admin-module="true">
+                  <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                  Criar resposta automática
+                </button>
+                <button class="btn btn-secondary" onclick="navigateTo('conversations')" type="button" style="width:100%; justify-content:flex-start;">
+                  <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                  Ver conversas
+                </button>
+                <button class="btn btn-secondary" id="btnExportCsvHome" type="button" style="width:100%; justify-content:flex-start;">
+                  <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Exportar conversas (CSV)
+                </button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h2>Status do sistema</h2>
+              </div>
+              <pre id="statusLog" class="code" style="min-height:120px;">Carregando...</pre>
+              <div class="actions">
+                <button id="btnHealth" class="btn btn-ghost btn-sm" type="button">Verificar API</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart: Conversas nos últimos 7 dias -->
+          <div class="card chart-card" id="chartCard">
+            <div class="card-header">
+              <h2>Conversas nos últimos 7 dias</h2>
+              <p>Volume de atendimentos por dia</p>
+            </div>
+            <canvas id="chartConversations"></canvas>
+          </div>
+
+          <!-- Conversas recentes -->
+          <div class="card" style="margin-top:20px;" id="recentConversationsCard">
+            <div class="card-header">
+              <h2>Conversas recentes</h2>
+              <p>Últimas 5 conversas recebidas</p>
+            </div>
+            <div id="recentConversationsList" class="list">
+              <div class="list-empty">Carregando conversas recentes...</div>
+            </div>
+            <div class="actions" style="margin-top:8px;">
+              <button class="btn btn-ghost btn-sm" onclick="navigateTo('conversations')" type="button">Ver todas as conversas</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE: Templates -->
+        <div class="page" id="page-templates" hidden>
+          <div class="page-header">
+            <h1>Respostas Automáticas</h1>
+            <p>Quando o cliente enviar uma mensagem, o bot responde automaticamente</p>
+          </div>
+
+          <div class="card" style="margin-bottom:20px;">
+            <div class="card-header">
+              <h2>Modelos prontos para loja de roupa</h2>
+              <p>Clique em um modelo para preencher o formulário automaticamente</p>
+            </div>
+            <div class="presets-grid" id="presetsGrid"></div>
+          </div>
+
+          <div class="templates-editor-layout">
+            <div class="templates-form-side">
+              <div class="card" style="margin-bottom:20px;">
+                <div class="card-header">
+                  <h2 id="templateFormTitle">Criar nova resposta</h2>
+                  <p>Quando o cliente escrever X, o bot responde Y</p>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <span>Código (uso interno)</span>
+                    <input id="tplKey" type="text" placeholder="ex: faq_tamanho" />
+                  </div>
+                  <div class="field">
+                    <span>Nome da resposta</span>
+                    <input id="tplName" type="text" placeholder="ex: FAQ Tamanhos" />
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <span>Canal</span>
+                    <select id="tplChannel">
+                      <option value="">Todos os canais</option>
+                      <option value="whatsapp">WhatsApp</option>
+                      <option value="instagram">Instagram</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <span>Quando ativar</span>
+                    <select id="tplMatchMode">
+                      <option value="contains">Mensagem contém a palavra</option>
+                      <option value="exact">Mensagem é exatamente igual</option>
+                      <option value="starts_with">Mensagem começa com</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <span>Quando o cliente escrever</span>
+                  <input id="tplMatchValue" type="text" placeholder="ex: tamanho, troca, entrega" />
+                </div>
+                <div class="field">
+                  <span>Resposta automática</span>
+                  <textarea id="tplResponse" rows="4" placeholder="ex: Nossos tamanhos seguem a tabela: P (36-38), M (40-42)..."></textarea>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <span>Prioridade</span>
+                    <input id="tplPriority" type="number" min="0" max="10000" value="100" />
+                  </div>
+                  <div style="display:flex; align-items:end; padding-bottom:16px;">
+                    <label class="checkbox-field">
+                      <input id="tplActive" type="checkbox" checked />
+                      <span>Ativo</span>
+                    </label>
+                  </div>
+                </div>
+                <div class="actions">
+                  <button id="btnCreateTemplate" class="btn btn-primary" type="button">Salvar resposta</button>
+                  <button id="btnCancelTemplateEdit" class="btn btn-ghost" type="button" hidden>Cancelar edição</button>
+                  <button id="btnLoadTemplates" class="btn btn-ghost" type="button">Recarregar lista</button>
+                </div>
+                <input type="hidden" id="editingTemplateId" value="" />
+              </div>
+            </div>
+
+            <!-- Chat preview mockup -->
+            <div class="templates-preview-side">
+              <div class="card template-preview-card">
+                <div class="card-header">
+                  <h2>Preview da resposta</h2>
+                  <p>Como o cliente verá no WhatsApp</p>
+                </div>
+                <div class="template-phone-mockup">
+                  <div class="phone-mockup-frame">
+                    <div class="phone-mockup-header">
+                      <div class="phone-mockup-avatar">🤖</div>
+                      <div>
+                        <div class="phone-mockup-name">Sua Loja</div>
+                        <div class="phone-mockup-status">online</div>
+                      </div>
+                    </div>
+                    <div class="phone-mockup-body">
+                      <div class="chat-bubble chat-incoming" id="previewTrigger">
+                        <span class="preview-placeholder">Digite a palavra-chave acima...</span>
+                      </div>
+                      <div class="chat-bubble chat-outgoing" id="previewResponse">
+                        <span class="preview-placeholder">A resposta aparecerá aqui...</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Respostas configuradas</h2>
+            </div>
+            <div class="actions" style="margin:0 0 10px; align-items:center; gap:12px;">
+              <label class="checkbox-field" style="margin:0;">
+                <input id="tplSelectAll" type="checkbox" />
+                <span>Selecionar todos</span>
+              </label>
+              <span id="tplSelectedCount" class="item-meta">0 selecionados</span>
+              <button id="btnDeleteSelectedTemplates" class="btn btn-ghost btn-sm" type="button" style="color:var(--red,#e53e3e);">Excluir selecionados</button>
+            </div>
+            <div id="templatesList" class="list"></div>
+          </div>
+        </div>
+
+        <!-- PAGE: Conversations -->
+        <div class="page" id="page-conversations" hidden>
+          <div class="page-header">
+            <h1>Conversas</h1>
+            <p>Acompanhe e gerencie as conversas com seus clientes</p>
+          </div>
+          <div class="card">
+            <div class="field-row" style="margin-bottom:12px;">
+              <div class="field">
+                <span>Status</span>
+                <select id="convStatus">
+                  <option value="">Todos</option>
+                  <option value="open">Ativas</option>
+                  <option value="handoff">Aguardando atendente</option>
+                  <option value="closed">Finalizadas</option>
+                </select>
+              </div>
+              <div class="field">
+                <span>Canal</span>
+                <select id="convChannel">
+                  <option value="">Todos</option>
+                  <option value="whatsapp">WhatsApp</option>
+                  <option value="instagram">Instagram</option>
+                </select>
+              </div>
+            </div>
+            <div class="actions" style="margin-top:0; margin-bottom:16px;">
+              <button id="btnLoadConversations" class="btn btn-ghost btn-sm" type="button">Recarregar</button>
+              <button id="btnExportCsv" class="btn btn-ghost btn-sm" type="button">Exportar CSV</button>
+            </div>
+            <div id="conversationsList" class="list"></div>
+          </div>
+        </div>
+
+        <!-- PAGE: Settings -->
+        <div class="page" id="page-settings" hidden>
+          <div class="page-header">
+            <h1 id="settingsTitle">Configurações</h1>
+            <p>Gerencie sua conta e configurações do bot</p>
+          </div>
+
+          <!-- Account Info -->
+          <div class="card" style="max-width:600px; margin-bottom:16px;">
+            <div class="card-header">
+              <h2>Minha conta</h2>
+            </div>
+            <div class="field">
+              <span>Nome</span>
+              <input id="settingsName" type="text" />
+            </div>
+            <div class="field">
+              <span>Email</span>
+              <input id="settingsEmail" type="email" disabled style="opacity:0.6;" />
+            </div>
+            <div class="actions">
+              <button id="btnUpdateProfile" class="btn btn-primary" type="button">Salvar</button>
+            </div>
+          </div>
+
+          <!-- Plan Info -->
+          <div class="card" style="max-width:600px; margin-bottom:16px;">
+            <div class="card-header">
+              <h2>Meu plano</h2>
+            </div>
+            <div style="padding:0 0 12px;">
+              <p><strong>Plano atual:</strong> <span id="currentPlan" style="text-transform:capitalize;">—</span></p>
+              <p id="trialInfo" hidden style="color:var(--yellow); font-size:13px; margin-top:4px;"></p>
+            </div>
+            <div class="actions">
+              <button id="btnUpgradePlan" class="btn btn-primary btn-sm" type="button">Fazer upgrade</button>
+              <button id="btnManageBilling" class="btn btn-ghost btn-sm" type="button">Gerenciar pagamento</button>
+            </div>
+          </div>
+
+          <!-- Change Password -->
+          <div class="card" style="max-width:600px; margin-bottom:16px;">
+            <div class="card-header">
+              <h2>Alterar senha</h2>
+            </div>
+            <div class="field">
+              <span>Senha atual</span>
+              <input id="settingsCurrentPassword" type="password" />
+            </div>
+            <div class="field">
+              <span>Nova senha</span>
+              <input id="settingsNewPassword" type="password" placeholder="Mínimo 8 caracteres (letra + número)" />
+            </div>
+            <div class="actions">
+              <button id="btnChangePassword" class="btn btn-secondary" type="button">Alterar senha</button>
+            </div>
+          </div>
+
+          <!-- Handoff Keywords -->
+          <div class="card" style="max-width:600px; margin-bottom:16px;">
+            <div class="card-header">
+              <h2>Palavras de transferência</h2>
+              <p>Quando o cliente digitar uma dessas palavras, o bot para e avisa você</p>
+            </div>
+            <div class="field">
+              <span>Palavras-chave (separadas por vírgula)</span>
+              <input id="handoffKeywords" type="text" placeholder="humano, atendente, suporte, vendedor" />
+            </div>
+            <div class="actions">
+              <button id="btnSaveSettings" class="btn btn-primary" type="button">Salvar</button>
+            </div>
+          </div>
+
+          <!-- Memory Settings -->
+          <div class="card" style="max-width:600px; margin-bottom:16px;">
+            <div class="card-header">
+              <h2>Memória de conversa</h2>
+              <p>Evita repetir perguntas já respondidas pelo cliente.</p>
+            </div>
+            <label class="checkbox-field">
+              <input id="memoryEnabled" type="checkbox" checked />
+              <span>Ativar memória de perfil</span>
+            </label>
+            <div class="field">
+              <span>Retenção (dias)</span>
+              <input id="memoryTtlDays" type="number" min="1" max="365" value="90" />
+            </div>
+            <div class="item-meta" style="margin-top:6px;">
+              Campos memorizados: nome, telefone, email e interesse.
+            </div>
+          </div>
+
+          <!-- Hidden Admin Access (opened by secret shortcut) -->
+          <div class="step-editor-overlay" id="adminAccessOverlay" hidden>
+            <div class="step-editor-modal admin-access-modal" style="max-width:560px;">
+              <div class="step-editor-header">
+                <h3>Acesso Admin</h3>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnCloseAdminAccess" style="font-size:22px; min-width:auto; padding:4px 8px;">&#10005;</button>
+              </div>
+              <div class="field">
+                <span>Status</span>
+                <div class="item-meta"><strong id="adminModeStatusLabel">Verificando...</strong></div>
+              </div>
+              <div class="field" style="margin-top:4px;">
+                <span>Monitoramento H7</span>
+                <div class="item-meta" id="adminH7MonitorStatus">Desbloqueie o modo admin para ver o monitoramento.</div>
+                <div class="actions" style="margin-top:8px;">
+                  <button id="btnAdminH7MonitorRefresh" class="btn btn-ghost btn-sm" type="button">Atualizar monitoramento</button>
+                </div>
+              </div>
+              <div class="field" style="margin-top:12px;">
+                <span>Desbloquear modo admin</span>
+                <input id="adminModeUnlockPassword" type="password" placeholder="Digite a senha admin" />
+              </div>
+              <div class="actions">
+                <button id="btnAdminModeUnlock" class="btn btn-primary btn-sm" type="button">Desbloquear</button>
+                <button id="btnAdminModeLock" class="btn btn-ghost btn-sm" type="button">Bloquear modo admin</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE: Chat de Teste -->
+        <div class="page" id="page-chat-test" hidden>
+          <div class="page-header">
+            <h1>Chat de Teste</h1>
+            <p>Simule uma conversa com seu bot — testa templates e fluxos</p>
+          </div>
+          <div class="chat-simulator">
+            <div class="chat-window">
+              <div class="chat-header">
+                <div class="chat-header-avatar">
+                  <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                </div>
+                <div class="chat-header-info">
+                  <strong>Chatflow Bot</strong>
+                  <span>Online</span>
+                </div>
+                <button class="btn btn-ghost btn-sm" id="btnChatReset" type="button" title="Reiniciar conversa">
+                  <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+                  Reiniciar
+                </button>
+              </div>
+              <div class="chat-messages" id="chatMessages">
+                <div class="chat-welcome">
+                  <p>Envie uma mensagem para testar seus templates e fluxos.</p>
+                  <p style="color:var(--muted); font-size: 0.85rem;">As respostas simulam exatamente o que o WhatsApp enviaria.</p>
+                </div>
+              </div>
+              <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Digite uma mensagem..." autocomplete="off" />
+                <button class="btn btn-primary chat-send-btn" id="btnChatSend" type="button">
+                  <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="chat-info-panel">
+              <div class="card">
+                <div class="card-header"><h3>Dicas</h3></div>
+                <ul class="chat-tips">
+                  <li>Digite palavras-chave dos seus templates (ex: "oi", "tamanho")</li>
+                  <li>Teste fluxos inteiros — o bot mantém estado entre mensagens</li>
+                  <li>Clique "Reiniciar" para limpar o estado do fluxo</li>
+                  <li>Botoes interativos sao clicaveis</li>
+                </ul>
+              </div>
+              <div class="card" id="chatDebugPanel" hidden>
+                <div class="card-header"><h3>Debug</h3></div>
+                <pre id="chatDebugContent" style="font-size:0.75rem; overflow-x:auto;"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE: Webhooks (Developer) -->
+        <div class="page" id="page-webhooks" hidden>
+          <div class="page-header">
+            <h1>Desenvolvedor</h1>
+            <p>Teste webhooks e debug de integração</p>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Teste de Webhook</h2>
+              <p>Simule uma mensagem recebida do WhatsApp ou Instagram</p>
+            </div>
+            <div class="hint">
+              1) Crie um template de resposta. 2) Escreva uma mensagem com a palavra-chave. 3) Clique "Enviar" e veja a resposta.
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <span>Canal</span>
+                <select id="whChannel">
+                  <option value="whatsapp">WhatsApp</option>
+                  <option value="instagram">Instagram</option>
+                </select>
+              </div>
+              <div class="field">
+                <span>Preset</span>
+                <select id="whPreset">
+                  <option value="">Selecione...</option>
+                  <option value="tamanho">Pergunta sobre tamanho</option>
+                  <option value="troca">Troca/devolução</option>
+                  <option value="entrega">Prazo de entrega</option>
+                  <option value="pagamento">Forma de pagamento</option>
+                  <option value="humano">Falar com humano</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <span>Contact ID (cliente)</span>
+                <input id="whContact" type="text" placeholder="5511999999999" />
+              </div>
+              <div class="field">
+                <span>Mensagem do cliente</span>
+                <input id="whText" type="text" placeholder="Qual o tamanho que devo pedir?" />
+              </div>
+            </div>
+            <div class="actions">
+              <button id="btnSendWebhook" class="btn btn-primary" type="button">Enviar webhook</button>
+              <button id="btnCopyWebhook" class="btn btn-ghost" type="button">Copiar payload</button>
+            </div>
+            <div class="grid-2" style="margin-top:16px;">
+              <div>
+                <p style="font-size:12px; color:var(--muted); margin-bottom:6px; font-weight:600;">Request</p>
+                <pre id="webhookRequest" class="code"></pre>
+              </div>
+              <div>
+                <p style="font-size:12px; color:var(--muted); margin-bottom:6px; font-weight:600;">Response</p>
+                <pre id="webhookResult" class="code"></pre>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- PAGE: Automations -->
+        <div class="page" id="page-automations" hidden>
+          <div class="page-header">
+            <h1>Automações</h1>
+            <p>Monte conversas automáticas para atender seus clientes</p>
+          </div>
+
+          <div class="card" style="margin-bottom:20px;">
+            <div class="card-header">
+              <h2>Modelos prontos</h2>
+              <p>Clique em um modelo para criar um fluxo automaticamente</p>
+            </div>
+            <div class="presets-grid" id="automationPresetsGrid">
+              <button class="preset-btn" data-preset="welcome" type="button">
+                <span class="preset-icon">👋</span>
+                <span class="preset-label">Boas-vindas</span>
+              </button>
+              <button class="preset-btn" data-preset="lead_capture" type="button">
+                <span class="preset-icon">📋</span>
+                <span class="preset-label">Cadastrar Cliente</span>
+              </button>
+              <button class="preset-btn" data-preset="promo" type="button">
+                <span class="preset-icon">🏷️</span>
+                <span class="preset-label">Enviar Promoção</span>
+              </button>
+              <button class="preset-btn" data-preset="schedule" type="button">
+                <span class="preset-icon">📅</span>
+                <span class="preset-label">Agendar Visita</span>
+              </button>
+              <button class="preset-btn" data-preset="catalog_flow" type="button">
+                <span class="preset-icon">📦</span>
+                <span class="preset-label">Ver Catálogo</span>
+              </button>
+              <button class="preset-btn" data-preset="faq_flow" type="button">
+                <span class="preset-icon">❓</span>
+                <span class="preset-label">FAQ Interativo</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flow-editor-layout">
+            <div class="flow-editor-form-side">
+              <div class="card" style="margin-bottom:20px;">
+                <div class="card-header">
+                  <h2 id="automationFormTitle">Criar nova automação</h2>
+                  <p>Configure o que o bot faz quando o cliente envia uma mensagem</p>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <span>Nome da automação</span>
+                    <input id="flowName" type="text" placeholder="ex: Boas-vindas" />
+                  </div>
+                  <div class="field">
+                    <span>Quando o cliente escrever (separe com vírgula)</span>
+                    <input id="flowKeywords" type="text" placeholder="ex: oi, olá, bom dia, começar" />
+                  </div>
+                </div>
+                <div class="field">
+                  <span>Descrição</span>
+                  <input id="flowDescription" type="text" placeholder="ex: Fluxo de boas-vindas com menu inicial" />
+                </div>
+
+                <div class="flow-builder" id="flowBuilder">
+                  <div class="flow-steps" id="flowSteps">
+                    <!-- Steps rendered by JS -->
+                  </div>
+                  <div class="flow-add-bar">
+                    <button class="btn btn-ghost btn-sm" id="btnAddStep" type="button">
+                      <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                      Adicionar passo
+                    </button>
+                  </div>
+                </div>
+
+                <div class="actions" style="margin-top:16px;">
+                  <button id="btnSaveFlow" class="btn btn-primary" type="button">Salvar automação</button>
+                  <button id="btnCancelFlow" class="btn btn-ghost" type="button">Cancelar</button>
+                </div>
+                <input type="hidden" id="editingFlowId" value="" />
+              </div>
+            </div>
+
+            <div class="flow-editor-preview-side">
+              <div class="card flow-preview-card">
+                <div class="card-header">
+                  <h2>Preview do fluxo</h2>
+                  <p>Como a conversa ficará no WhatsApp</p>
+                </div>
+                <div class="phone-mockup-frame">
+                  <div class="phone-mockup-header">
+                    <div class="phone-mockup-avatar">🤖</div>
+                    <div>
+                      <div class="phone-mockup-name">Sua Loja</div>
+                      <div class="phone-mockup-status">online</div>
+                    </div>
+                  </div>
+                  <div class="phone-mockup-body flow-preview-body" id="flowPreviewBody">
+                    <span class="preview-placeholder">Adicione passos para ver o preview...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Automações configuradas</h2>
+              <button id="btnMigrateCatalogLegacy" class="btn btn-ghost btn-sm" type="button">
+                Migrar catálogo legado
+              </button>
+            </div>
+            <div id="automationsList" class="list">
+              <div class="list-empty">Carregando automações...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE: AI Blueprint -->
+        <div class="page" id="page-blueprints" hidden>
+          <div class="page-header">
+            <h1>AI Blueprint Builder</h1>
+            <p>Gere templates/fluxos ou cole um JSON para importar tudo automaticamente</p>
+          </div>
+
+          <div class="card" style="margin-bottom:20px;">
+            <div class="card-header">
+              <h2>Gerar Blueprint</h2>
+            </div>
+            <p style="color:var(--muted);margin-bottom:16px;">Escolha o tipo de negocio e gere templates e automacoes automaticamente.</p>
+            <div class="field" style="max-width:320px;">
+              <label for="blueprintNiche">Tipo de negocio</label>
+              <select id="blueprintNiche" class="input">
+                <option value="clothing_store">Loja de Roupas</option>
+              </select>
+            </div>
+            <div class="actions" style="margin-top:16px;">
+              <button id="btnGenerateBlueprint" class="btn btn-primary" type="button">Gerar Blueprint</button>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:20px;">
+            <div class="card-header">
+              <h2>Importar por JSON</h2>
+            </div>
+            <p style="color:var(--muted);margin-bottom:12px;">
+              Cole aqui seu JSON_FINAL, templates+flows+products, ou flowSteps. O sistema normaliza e aplica.
+            </p>
+            <div class="field">
+              <label for="blueprintImportPayload">JSON para importar</label>
+              <textarea
+                id="blueprintImportPayload"
+                class="input"
+                rows="9"
+                placeholder='{"templates":[...],"flows":[...]}'
+                style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;"></textarea>
+            </div>
+            <label class="checkbox-field" style="margin-bottom:8px;">
+              <input id="blueprintImportUpsertFlows" type="checkbox" checked />
+              <span>Atualizar fluxos existentes pelo nome (upsert)</span>
+            </label>
+            <label class="checkbox-field" style="margin-bottom:8px;">
+              <input id="blueprintImportActivateFlows" type="checkbox" checked />
+              <span>Ativar fluxos importados automaticamente</span>
+            </label>
+            <label class="checkbox-field" style="margin-bottom:8px;">
+              <input id="blueprintImportUpsertCatalog" type="checkbox" checked />
+              <span>Importar catálogo junto (upsert inteligente)</span>
+            </label>
+            <div class="actions" style="gap:12px;">
+              <button id="btnPreviewBlueprintImport" class="btn btn-ghost" type="button">Validar JSON</button>
+              <button id="btnApplyBlueprintImport" class="btn btn-primary" type="button">Importar JSON</button>
+            </div>
+            <div id="blueprintImportMeta" class="item-meta" style="margin-top:10px;"></div>
+          </div>
+
+          <div id="blueprintPreview" hidden>
+            <div class="card" style="margin-bottom:20px;">
+              <div class="card-header">
+                <h2>Templates gerados</h2>
+                <span class="badge badge-default" id="blueprintTemplateCount">0</span>
+              </div>
+              <div id="blueprintTemplatesList" class="list"></div>
+            </div>
+
+            <div class="card" style="margin-bottom:20px;">
+              <div class="card-header">
+                <h2>Automacoes geradas</h2>
+                <span class="badge badge-default" id="blueprintFlowCount">0</span>
+              </div>
+              <div id="blueprintFlowsList" class="list"></div>
+            </div>
+
+            <div class="card" style="margin-bottom:20px;">
+              <div class="card-header">
+                <h2>Produtos de catálogo</h2>
+                <span class="badge badge-default" id="blueprintProductCount">0</span>
+              </div>
+              <div id="blueprintProductsList" class="list"></div>
+            </div>
+
+            <div class="actions" style="gap:12px;">
+              <button id="btnApplyBlueprint" class="btn btn-primary" type="button">Aplicar tudo ao sistema</button>
+              <button id="btnDiscardBlueprint" class="btn btn-ghost" type="button">Descartar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE: Catalog -->
+        <div class="page" id="page-catalog" hidden>
+          <div class="page-header">
+            <h1>Catálogo</h1>
+            <p>Gerencie os produtos e serviços que o bot pode mostrar aos clientes</p>
+          </div>
+          <div class="card" style="margin-bottom:20px;">
+            <div class="card-header">
+              <h2 id="catalogFormTitle">Adicionar item ao catálogo</h2>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <span>Nome do produto</span>
+                <input id="catName" type="text" placeholder="ex: Camiseta Básica" />
+              </div>
+              <div class="field">
+                <span>Categoria</span>
+                <input id="catCategory" type="text" placeholder="ex: Camisetas" />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <span>Preço</span>
+                <input id="catPrice" type="text" placeholder="ex: 89.90" />
+              </div>
+              <div class="field">
+                <span>URL da imagem</span>
+                <input id="catImage" type="text" placeholder="https://..." />
+              </div>
+            </div>
+            <div class="field">
+              <span>Descrição</span>
+              <textarea id="catDescription" rows="2" placeholder="Descrição do produto..."></textarea>
+            </div>
+            <label class="checkbox-field" style="margin-bottom:12px;">
+              <input id="catActive" type="checkbox" checked />
+              <span>Ativo no catálogo</span>
+            </label>
+            <div class="actions">
+              <button id="btnSaveCatalog" class="btn btn-primary" type="button">Salvar item</button>
+              <button id="btnCancelCatalog" class="btn btn-ghost" type="button">Cancelar</button>
+            </div>
+            <input type="hidden" id="editingCatalogId" value="" />
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Itens do catálogo</h2>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button id="btnCatalogFilterAll" class="btn btn-primary btn-sm" type="button">Todos</button>
+                <button id="btnCatalogFilterPromo" class="btn btn-ghost btn-sm" type="button">Promoções</button>
+                <button id="btnSyncH7Catalog" class="btn btn-ghost btn-sm" type="button">Sincronizar H7 agora</button>
+                <button id="btnPurgeCatalog" class="btn btn-ghost btn-sm" type="button" style="color:var(--red,#e53e3e); border-color:rgba(229,62,62,.35);">
+                  Excluir catálogo completo
+                </button>
+              </div>
+            </div>
+            <div id="catalogSyncMeta" class="item-meta" style="margin-bottom:12px;"></div>
+            <div id="catalogCounters" class="item-meta" style="margin-bottom:8px;"></div>
+            <div class="actions" style="margin:0 0 10px; align-items:center; gap:12px;">
+              <label class="checkbox-field" style="margin:0;">
+                <input id="catSelectAll" type="checkbox" />
+                <span>Selecionar todos</span>
+              </label>
+              <span id="catSelectedCount" class="item-meta">0 selecionado(s)</span>
+              <button id="btnDeleteSelectedCatalog" class="btn btn-ghost btn-sm" type="button" style="color:var(--red,#e53e3e);">Excluir selecionados</button>
+            </div>
+            <div id="catalogList" class="list">
+              <div class="list-empty">Carregando catálogo...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE: Leads -->
+        <div class="page" id="page-leads" hidden>
+          <div class="page-header">
+            <h1>Contatos Capturados</h1>
+            <p>Contatos capturados pelos fluxos de automação</p>
+          </div>
+          <div class="card">
+            <div class="field-row" style="margin-bottom:12px;">
+              <div class="field">
+                <span>Canal</span>
+                <select id="leadsChannel">
+                  <option value="">Todos</option>
+                  <option value="whatsapp">WhatsApp</option>
+                  <option value="instagram">Instagram</option>
+                </select>
+              </div>
+            </div>
+            <div class="actions" style="margin-top:0; margin-bottom:16px;">
+              <button id="btnLoadLeads" class="btn btn-ghost btn-sm" type="button">Recarregar</button>
+              <button id="btnExportLeadsCsv" class="btn btn-ghost btn-sm" type="button">Exportar CSV</button>
+              <button id="btnCreateLeadFlow" class="btn btn-primary btn-sm" type="button">Criar fluxo de contatos</button>
+            </div>
+            <div class="leads-stats" id="leadsStats"></div>
+            <div id="leadsList" class="list">
+              <div class="list-empty">Carregando contatos...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE: Appointments -->
+        <div class="page" id="page-appointments" hidden>
+          <div class="page-header">
+            <h1>Agendamentos</h1>
+            <p>Gerencie os agendamentos recebidos pelos fluxos</p>
+          </div>
+          <div class="card" style="margin-bottom:20px;">
+            <div class="card-header">
+              <h2 id="appointmentFormTitle">Novo agendamento</h2>
+              <button id="btnCreateScheduleFlow" class="btn btn-primary btn-sm" type="button">Criar fluxo de agendamento</button>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <span>Nome do cliente</span>
+                <input id="aptName" type="text" placeholder="ex: Maria Silva" />
+              </div>
+              <div class="field">
+                <span>Telefone</span>
+                <input id="aptPhone" type="text" placeholder="ex: 5511999999999" />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <span>Data</span>
+                <input id="aptDate" type="date" />
+              </div>
+              <div class="field">
+                <span>Horário</span>
+                <input id="aptTime" type="time" />
+              </div>
+            </div>
+            <div class="field">
+              <span>Observações</span>
+              <textarea id="aptNotes" rows="2" placeholder="Anotações sobre o agendamento..."></textarea>
+            </div>
+            <div class="actions">
+              <button id="btnSaveAppointment" class="btn btn-primary" type="button">Salvar agendamento</button>
+              <button id="btnCancelAppointment" class="btn btn-ghost" type="button">Cancelar</button>
+            </div>
+            <input type="hidden" id="editingAppointmentId" value="" />
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Agendamentos</h2>
+              <div class="field" style="max-width:180px;">
+                <select id="aptStatusFilter">
+                  <option value="">Todos</option>
+                  <option value="pending">Pendentes</option>
+                  <option value="confirmed">Confirmados</option>
+                  <option value="cancelled">Cancelados</option>
+                  <option value="completed">Concluídos</option>
+                </select>
+              </div>
+            </div>
+            <div id="appointmentsList" class="list">
+              <div class="list-empty">Carregando agendamentos...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE: Coupons -->
+        <div class="page" id="page-coupons" hidden>
+          <div class="page-header">
+            <h1>Cupons</h1>
+            <p>Gerencie cupons de desconto enviados pelos fluxos de automação</p>
+          </div>
+          <div class="card" style="margin-bottom:20px;">
+            <div class="card-header">
+              <h2 id="couponFormTitle">Criar cupom</h2>
+              <button id="btnCreateCouponFlow" class="btn btn-primary btn-sm" type="button">Criar fluxo de cupom</button>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <span>Código do cupom</span>
+                <input id="cpnCode" type="text" placeholder="ex: PROMO10" style="text-transform: uppercase;" />
+              </div>
+              <div class="field">
+                <span>Descrição</span>
+                <input id="cpnDescription" type="text" placeholder="ex: Desconto de inauguração" />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <span>Desconto (%)</span>
+                <input id="cpnPercent" type="number" min="0" max="100" placeholder="ex: 10" />
+              </div>
+              <div class="field">
+                <span>Desconto (R$)</span>
+                <input id="cpnValue" type="text" placeholder="ex: 25.00" />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <span>Máximo de usos</span>
+                <input id="cpnMaxUses" type="number" min="0" placeholder="Ilimitado" />
+              </div>
+              <div class="field">
+                <span>Limite por pessoa</span>
+                <input id="cpnMaxPerPerson" type="number" min="1" placeholder="Ilimitado" />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <span>Tipo do cupom</span>
+                <select id="cpnType">
+                  <option value="geral">Geral</option>
+                  <option value="promocional">Promocional</option>
+                  <option value="primeira_compra">Primeira compra</option>
+                  <option value="fidelidade">Fidelidade</option>
+                </select>
+              </div>
+              <div class="field">
+                <span>Válido até</span>
+                <input id="cpnValidUntil" type="date" />
+              </div>
+            </div>
+            <label class="checkbox-field" style="margin-bottom:12px;">
+              <input id="cpnActive" type="checkbox" checked />
+              <span>Cupom ativo</span>
+            </label>
+            <div class="actions">
+              <button id="btnSaveCoupon" class="btn btn-primary" type="button">Salvar cupom</button>
+              <button id="btnCancelCoupon" class="btn btn-ghost" type="button">Cancelar</button>
+            </div>
+            <input type="hidden" id="editingCouponId" value="" />
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Cupons configurados</h2>
+            </div>
+            <div id="couponsList" class="list">
+              <div class="list-empty">Carregando cupons...</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════
+         DRAWER (Conversation detail)
+         ═══════════════════════════════════ -->
+    <div class="drawer" id="conversationDrawer" hidden>
+      <div class="drawer-content">
+        <div class="drawer-header">
+          <div>
+            <h3 id="drawerTitle">Conversa</h3>
+            <p id="drawerMeta" style="color:var(--muted); font-size:13px;"></p>
+          </div>
+          <button id="btnCloseDrawer" class="btn btn-ghost btn-sm" type="button">Fechar</button>
+        </div>
+        <div id="drawerMessages" class="thread"></div>
+        <div class="drawer-actions">
+          <textarea id="manualMessage" rows="2" placeholder="Digite uma mensagem para o cliente..."></textarea>
+          <div class="actions">
+            <button id="btnSendManual" class="btn btn-primary btn-sm" type="button">Enviar</button>
+            <button id="btnHandoff" class="btn btn-ghost btn-sm" type="button">Assumir atendimento</button>
+            <button id="btnResume" class="btn btn-ghost btn-sm" type="button">Devolver ao bot</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════
+         STEP EDITOR MODAL
+         ═══════════════════════════════════ -->
+    <div class="step-editor-overlay" id="stepEditorOverlay" hidden>
+      <div class="step-editor-modal">
+        <div class="step-editor-header">
+          <h3 id="stepEditorTitle">Adicionar passo</h3>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnCloseStepEditor" style="font-size:22px; min-width:auto; padding:4px 8px; color:var(--muted);">✕</button>
+        </div>
+
+        <!-- Phase 1: Type Selector -->
+        <div id="stepTypeSelector">
+          <p class="step-editor-subtitle">O que o bot deve fazer?</p>
+          <div class="step-type-grid">
+            <button class="step-type-card" data-type="send_message" type="button">
+              <span class="step-type-icon" style="background:rgba(99,102,241,0.12);color:#6366f1;">💬</span>
+              <span class="step-type-label">Enviar mensagem</span>
+              <span class="step-type-desc">Texto para o cliente</span>
+            </button>
+            <button class="step-type-card" data-type="send_buttons" type="button">
+              <span class="step-type-icon" style="background:rgba(16,185,129,0.12);color:#10b981;">🔘</span>
+              <span class="step-type-label">Enviar botões</span>
+              <span class="step-type-desc">Até 3 opções clicáveis</span>
+            </button>
+            <button class="step-type-card" data-type="send_list" type="button">
+              <span class="step-type-icon" style="background:rgba(16,185,129,0.12);color:#10b981;">📋</span>
+              <span class="step-type-label">Lista de opções</span>
+              <span class="step-type-desc">Menu com várias opções</span>
+            </button>
+            <button class="step-type-card" data-type="ask_question" type="button">
+              <span class="step-type-icon" style="background:rgba(245,158,11,0.12);color:#f59e0b;">❓</span>
+              <span class="step-type-label">Fazer pergunta</span>
+              <span class="step-type-desc">Coletar resposta do cliente</span>
+            </button>
+            <button class="step-type-card" data-type="capture_lead" type="button">
+              <span class="step-type-icon" style="background:rgba(245,158,11,0.12);color:#f59e0b;">📋</span>
+              <span class="step-type-label">Salvar contato</span>
+              <span class="step-type-desc">Registrar dados do cliente</span>
+            </button>
+            <button class="step-type-card" data-type="send_catalog" type="button">
+              <span class="step-type-icon" style="background:rgba(99,102,241,0.12);color:#6366f1;">📦</span>
+              <span class="step-type-label">Mostrar catálogo</span>
+              <span class="step-type-desc">Exibir produtos</span>
+            </button>
+            <button class="step-type-card" data-type="send_coupon" type="button">
+              <span class="step-type-icon" style="background:rgba(236,72,153,0.12);color:#ec4899;">🏷️</span>
+              <span class="step-type-label">Enviar cupom</span>
+              <span class="step-type-desc">Código de desconto</span>
+            </button>
+            <button class="step-type-card" data-type="condition" type="button">
+              <span class="step-type-icon" style="background:rgba(139,92,246,0.12);color:#8b5cf6;">🔀</span>
+              <span class="step-type-label">Condição</span>
+              <span class="step-type-desc">Lógica condicional</span>
+            </button>
+            <button class="step-type-card" data-type="delay" type="button">
+              <span class="step-type-icon" style="background:rgba(100,116,139,0.12);color:#64748b;">⏱️</span>
+              <span class="step-type-label">Aguardar</span>
+              <span class="step-type-desc">Pausa entre passos</span>
+            </button>
+            <button class="step-type-card" data-type="handoff" type="button">
+              <span class="step-type-icon" style="background:rgba(239,68,68,0.12);color:#ef4444;">🙋</span>
+              <span class="step-type-label">Transferir</span>
+              <span class="step-type-desc">Para atendente humano</span>
+            </button>
+            <button class="step-type-card" data-type="schedule" type="button">
+              <span class="step-type-icon" style="background:rgba(20,184,166,0.12);color:#14b8a6;">📅</span>
+              <span class="step-type-label">Agendar</span>
+              <span class="step-type-desc">Marcar horário</span>
+            </button>
+            <button class="step-type-card" data-type="http_request" type="button">
+              <span class="step-type-icon" style="background:rgba(14,165,233,0.12);color:#0ea5e9;">🌐</span>
+              <span class="step-type-label">Requisição HTTP</span>
+              <span class="step-type-desc">Chamar API externa</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Phase 2: Config Form -->
+        <div id="stepConfigForm" hidden>
+          <div id="stepTypeIndicator" class="step-type-indicator"></div>
+          <div id="stepConfigFields" class="step-config-fields"></div>
+          <div id="branchingEditor" hidden>
+            <div class="field">
+              <span>Quando o cliente clicar, ir para:</span>
+              <div id="branchingList"></div>
+            </div>
+          </div>
+          <div class="step-editor-actions">
+            <button type="button" class="btn btn-primary" id="btnSaveStep">Salvar passo</button>
+            <button type="button" class="btn btn-ghost" id="btnBackToTypes">← Voltar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <script src="/app.js?v=23"></script>
+    <script>
+      /* ── Landing page mobile menu toggle ── */
+      (function() {
+        const menuBtn = document.getElementById('landingMenuBtn');
+        const navLinks = document.getElementById('landingNavLinks');
+        if (menuBtn && navLinks) {
+          menuBtn.addEventListener('click', function() {
+            navLinks.classList.toggle('nav-open');
+            menuBtn.classList.toggle('menu-active');
+          });
+        }
+      })();
+
+      /* ── FAQ accordion toggle ── */
+      function toggleFaq(btn) {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.contains('faq-open');
+        // Close all
+        document.querySelectorAll('.faq-item').forEach(function(el) {
+          el.classList.remove('faq-open');
+        });
+        // Open clicked if it was closed
+        if (!isOpen) {
+          item.classList.add('faq-open');
+        }
+      }
+
+      /* ── Template chat preview (live update) ── */
+      (function() {
+        const matchInput = document.getElementById('tplMatchValue');
+        const responseInput = document.getElementById('tplResponse');
+        const previewTrigger = document.getElementById('previewTrigger');
+        const previewResponse = document.getElementById('previewResponse');
+
+        function updatePreview() {
+          const matchVal = matchInput ? matchInput.value.trim() : '';
+          const responseVal = responseInput ? responseInput.value.trim() : '';
+
+          if (previewTrigger) {
+            previewTrigger.innerHTML = matchVal
+              ? matchVal
+              : '<span class="preview-placeholder">Digite a palavra-chave acima...</span>';
+          }
+          if (previewResponse) {
+            previewResponse.innerHTML = responseVal
+              ? responseVal.replace(/\n/g, '<br>')
+              : '<span class="preview-placeholder">A resposta aparecerá aqui...</span>';
+          }
+        }
+
+        if (matchInput) matchInput.addEventListener('input', updatePreview);
+        if (responseInput) responseInput.addEventListener('input', updatePreview);
+      })();
+
+      /* ── Recent conversations loader ── */
+      (function() {
+        function loadRecentConversations() {
+          var list = document.getElementById('recentConversationsList');
+          if (!list) return;
+          // Try to fetch from API
+          var base = '/api/v1';
+          var token = localStorage.getItem('chatflow_token');
+          if (!token) {
+            list.innerHTML = '<div class="list-empty">Faça login para ver conversas recentes</div>';
+            return;
+          }
+          fetch(base + '/admin/conversations?limit=5', {
+            headers: { 'Authorization': 'Bearer ' + token }
+          })
+          .then(function(r) { return r.json(); })
+          .then(function(data) {
+            var convs = data.conversations || data || [];
+            if (!Array.isArray(convs) || convs.length === 0) {
+              list.innerHTML = '<div class="list-empty">Nenhuma conversa ainda. Teste o webhook para criar a primeira!</div>';
+              return;
+            }
+            list.innerHTML = convs.slice(0, 5).map(function(c) {
+              var statusClass = c.status === 'open' ? 'badge-green' : c.status === 'handoff' ? 'badge-yellow' : 'badge-gray';
+              var statusLabel = c.status === 'open' ? 'Ativa' : c.status === 'handoff' ? 'Com atendente' : 'Fechada';
+              var channelLabel = c.channel === 'whatsapp' ? 'WhatsApp' : c.channel === 'instagram' ? 'Instagram' : c.channel || '—';
+              return '<div class="list-item" style="cursor:pointer;" onclick="navigateTo(\'conversations\')">' +
+                '<div class="list-item-main">' +
+                  '<strong>' + (c.contact_id || 'Cliente') + '</strong>' +
+                  '<span class="badge ' + statusClass + '">' + statusLabel + '</span>' +
+                  '<span class="badge badge-outline">' + channelLabel + '</span>' +
+                '</div>' +
+                '<div class="list-item-sub">' + (c.last_message || 'Sem mensagens') + '</div>' +
+              '</div>';
+            }).join('');
+          })
+          .catch(function() {
+            list.innerHTML = '<div class="list-empty">Nenhuma conversa ainda. Teste o webhook para criar a primeira!</div>';
+          });
+        }
+        // Load when page becomes visible
+        var origNavigateTo = window.navigateTo;
+        if (typeof origNavigateTo === 'function') {
+          window.navigateTo = function(page) {
+            origNavigateTo(page);
+            if (page === 'home') loadRecentConversations();
+          };
+        }
+        // Also load on initial dashboard display
+        setTimeout(loadRecentConversations, 2000);
+      })();
+
+      /* ── Onboarding checklist updater ── */
+      (function() {
+        function updateOnboarding() {
+          var card = document.getElementById('onboardingCard');
+          if (!card) return;
+          var token = localStorage.getItem('chatflow_token');
+          if (!token) return;
+          var base = '/api/v1';
+
+          // Check templates
+          fetch(base + '/admin/templates', {
+            headers: { 'Authorization': 'Bearer ' + token }
+          })
+          .then(function(r) { return r.json(); })
+          .then(function(data) {
+            var templates = data.templates || data || [];
+            var el = document.getElementById('onboardingTemplates');
+            if (el && Array.isArray(templates) && templates.length > 0) {
+              el.classList.add('completed');
+            }
+          })
+          .catch(function() {});
+
+          // Check conversations
+          fetch(base + '/admin/conversations?limit=1', {
+            headers: { 'Authorization': 'Bearer ' + token }
+          })
+          .then(function(r) { return r.json(); })
+          .then(function(data) {
+            var convs = data.conversations || data || [];
+            var el = document.getElementById('onboardingConversations');
+            if (el && Array.isArray(convs) && convs.length > 0) {
+              el.classList.add('completed');
+            }
+            // If there are conversations, webhook was tested
+            var webhookEl = document.getElementById('onboardingWebhook');
+            if (webhookEl && Array.isArray(convs) && convs.length > 0) {
+              webhookEl.classList.add('completed');
+            }
+          })
+          .catch(function() {});
+        }
+        setTimeout(updateOnboarding, 2500);
+      })();
+    </script>
+  </body>
+</html>

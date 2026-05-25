@@ -1,0 +1,314 @@
+{
+  "flows": [
+    {
+      "name": "Fluxo Contato",
+      "description": "Coleta contato (nome, telefone, email e interesse) e salva lead.",
+      "trigger_keywords": [
+        "contato",
+        "cadastrar contato",
+        "quero catalogo",
+        "me chama"
+      ],
+      "steps": [
+        {
+          "type": "send_message",
+          "config": {
+            "text": "Perfeito! Vou anotar seus dados rapidinho \ud83d\ude0a"
+          },
+          "next_step": 1
+        },
+        {
+          "type": "ask_question",
+          "config": {
+            "text": "Qual e o seu nome?",
+            "variable": "name"
+          },
+          "next_step": 2
+        },
+        {
+          "type": "ask_question",
+          "config": {
+            "text": "Qual seu telefone com DDD?",
+            "variable": "phone"
+          },
+          "next_step": 3
+        },
+        {
+          "type": "ask_question",
+          "config": {
+            "text": "Se quiser, me passa seu melhor e-mail.",
+            "variable": "email"
+          },
+          "next_step": 4
+        },
+        {
+          "type": "ask_question",
+          "config": {
+            "text": "Voce procura qual tipo de roupa hoje?",
+            "variable": "interest"
+          },
+          "next_step": 5
+        },
+        {
+          "type": "capture_lead",
+          "config": {
+            "name_var": "name",
+            "phone_var": "phone",
+            "email_var": "email"
+          },
+          "next_step": 6
+        },
+        {
+          "type": "send_message",
+          "config": {
+            "text": "Pronto, {{name}}! Contato salvo \u2705"
+          },
+          "next_step": 7
+        },
+        {
+          "type": "send_buttons",
+          "config": {
+            "text": "Quer continuar?",
+            "buttons": [
+              {
+                "id": "news",
+                "title": "Ver catalogo"
+              },
+              {
+                "id": "human",
+                "title": "Falar com atendente"
+              },
+              {
+                "id": "finish",
+                "title": "Encerrar"
+              }
+            ]
+          },
+          "on_response": {
+            "news": 8,
+            "human": 9,
+            "finish": 10
+          }
+        },
+        {
+          "type": "send_catalog",
+          "config": {},
+          "next_step": 10
+        },
+        {
+          "type": "handoff",
+          "config": {
+            "text": "Claro! Vou te conectar com um atendente agora \ud83d\ude0a"
+          }
+        },
+        {
+          "type": "send_message",
+          "config": {
+            "text": "Perfeito! Quando quiser, e so me chamar por aqui \ud83d\ude0a",
+            "terminal": true
+          }
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "name": "Fluxo Agendamento",
+      "description": "Coleta dados e cria agendamento automaticamente.",
+      "trigger_keywords": [
+        "agendar",
+        "agendamento",
+        "marcar horario",
+        "marcar visita"
+      ],
+      "steps": [
+        {
+          "type": "send_message",
+          "config": {
+            "text": "Perfeito! Vamos marcar isso rapidinho \ud83d\udcc5"
+          },
+          "next_step": 1
+        },
+        {
+          "type": "ask_question",
+          "config": {
+            "text": "Qual e o seu nome?",
+            "variable": "name"
+          },
+          "next_step": 2
+        },
+        {
+          "type": "ask_question",
+          "config": {
+            "text": "Voce quer agendar para qual servico?",
+            "variable": "service"
+          },
+          "next_step": 3
+        },
+        {
+          "type": "ask_question",
+          "config": {
+            "text": "Qual data voce prefere? (ex: 10/03 ou 2026-03-10)",
+            "variable": "date",
+            "validation": {
+              "regex": "\\b(\\d{1,2}/\\d{1,2}(?:/\\d{2,4})?|\\d{4}-\\d{2}-\\d{2}|hoje|amanha|amanh\u00e3)\\b",
+              "error_message": "Me diz so a data, por favor \ud83d\ude42 Ex: 10/03"
+            }
+          },
+          "next_step": 4
+        },
+        {
+          "type": "ask_question",
+          "config": {
+            "text": "E qual horario fica melhor pra voce? (ex: 16h ou 16:00)",
+            "variable": "time",
+            "validation": {
+              "regex": "\\b([01]?\\d|2[0-3])(?::[0-5]\\d)?\\s*h?\\b",
+              "error_message": "Me diz so o horario \ud83d\ude42 Ex: 16h"
+            }
+          },
+          "next_step": 5
+        },
+        {
+          "type": "schedule",
+          "config": {
+            "name_var": "name",
+            "date_var": "date",
+            "time_var": "time",
+            "service_var": "service"
+          },
+          "next_step": 6
+        },
+        {
+          "type": "send_message",
+          "config": {
+            "text": "Agendado, {{name}}! Te espero em {{date}} as {{time}} \u2705"
+          },
+          "next_step": 7
+        },
+        {
+          "type": "send_buttons",
+          "config": {
+            "text": "Quer mais alguma coisa?",
+            "buttons": [
+              {
+                "id": "human",
+                "title": "Falar com atendente"
+              },
+              {
+                "id": "finish",
+                "title": "Encerrar"
+              }
+            ]
+          },
+          "on_response": {
+            "human": 8,
+            "finish": 9
+          }
+        },
+        {
+          "type": "handoff",
+          "config": {
+            "text": "Claro! Vou te conectar com um atendente agora \ud83d\ude0a"
+          }
+        },
+        {
+          "type": "send_message",
+          "config": {
+            "text": "Perfeito! Qualquer coisa, e so chamar.",
+            "terminal": true
+          }
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "name": "Fluxo Cupom",
+      "description": "Qualifica intencao e envia automaticamente o cupom ativo mais recente.",
+      "trigger_keywords": [
+        "cupom",
+        "desconto",
+        "promocao",
+        "promo\u00e7\u00e3o",
+        "oferta"
+      ],
+      "steps": [
+        {
+          "type": "send_buttons",
+          "config": {
+            "text": "Que bom! Me fala o que voce quer agora:",
+            "buttons": [
+              {
+                "id": "buy_now",
+                "title": "Comprar hoje"
+              },
+              {
+                "id": "see_catalog",
+                "title": "Ver catalogo"
+              },
+              {
+                "id": "human",
+                "title": "Falar com atendente"
+              }
+            ]
+          },
+          "on_response": {
+            "buy_now": 1,
+            "see_catalog": 3,
+            "human": 5
+          }
+        },
+        {
+          "type": "send_coupon",
+          "config": {},
+          "next_step": 2
+        },
+        {
+          "type": "send_message",
+          "config": {
+            "text": "Perfeito! Se quiser, te ajudo a fechar o pedido agora \ud83d\ude09"
+          },
+          "next_step": 4
+        },
+        {
+          "type": "send_catalog",
+          "config": {},
+          "next_step": 4
+        },
+        {
+          "type": "send_buttons",
+          "config": {
+            "text": "Como voce prefere continuar?",
+            "buttons": [
+              {
+                "id": "human",
+                "title": "Falar com atendente"
+              },
+              {
+                "id": "finish",
+                "title": "Encerrar"
+              }
+            ]
+          },
+          "on_response": {
+            "human": 5,
+            "finish": 6
+          }
+        },
+        {
+          "type": "handoff",
+          "config": {
+            "text": "Claro! Vou te conectar com um atendente agora \ud83d\ude0a"
+          }
+        },
+        {
+          "type": "send_message",
+          "config": {
+            "text": "Fechado! Quando quiser, e so me chamar \ud83d\ude0a",
+            "terminal": true
+          }
+        }
+      ],
+      "status": "active"
+    }
+  ]
+}
